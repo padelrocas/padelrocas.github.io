@@ -576,7 +576,6 @@ function playerRanking(skipId){
     if(intl){const pl=[].concat(...f.pairs);[...new Set([].concat(f.parrilla||[],f.compra||[]))].filter(id=>!pl.includes(id)).forEach(id=>{get(id).pts+=xtra(f,id);});}
   }
   if(intl&&!skipId)(SR().amistosos||[]).forEach(a=>a.players.forEach(id=>{const s=get(id);s.pts+=10;s.amis++;}));
-  state.players.forEach(p=>{if(p.active!==false&&!p.guest)get(p.id);});
   return Object.values(S).sort((a,b)=>(hasPts()?b.pts-a.pts:0)||b.pg-a.pg||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||P(a.id).name.localeCompare(P(b.id).name,'es'));
 }
 function fechaPtsFor(f,intl){const out={};if(!played(f))return out;const rk=ranking(f);const cfg=defPts()[fechaType(f)]||{};const k=f.pairs.length;
