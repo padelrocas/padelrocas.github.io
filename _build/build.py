@@ -1,0 +1,21 @@
+import re,json,sys,os
+D=os.path.dirname(os.path.abspath(__file__))
+tpl=open(os.path.join(D,'template.html')).read()
+st=json.load(open(sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'state.json')))
+st.pop('ui',None)
+for p in st['players']:
+    if not p.get('deleted'): p['active']=True
+js=json.dumps(st,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+m=re.search(r'<script id="state" type="application/json">(.*?)</script>',tpl,re.S)
+s=tpl[:m.start(1)]+js+tpl[m.end(1):]
+def R(a,b):
+    global s; assert a in s,a[:60]; s=s.replace(a,b,1)
+R("let isAdmin=!(window.claude&&window.claude.use), realAdmin=false;","let isAdmin=false, realAdmin=false;")
+R("realAdmin=isAdmin;","isAdmin=false;realAdmin=false;")
+R("const PAGE_URL='https://claude.ai/artifact/6NDSNK1KhPGcbTnoj3XBfS';","const PAGE_URL='https://padelrocas.github.io/';")
+# no localStorage override
+s=s.replace("try{const l=JSON.parse(localStorage.getItem('americanos4ta')||'null');if(l&&(l.savedAt||0)>(state.savedAt||0))state=migrate(l);}catch(e){}","",1)
+meta='<meta name="description" content="Rankings y resultados de los americanos del Club Pádel Rocas, Santo Domingo.">\n<meta property="og:title" content="Club Pádel Rocas · Rankings">\n<meta property="og:description" content="Rankings, fechas y resultados de los americanos.">\n'
+s=s.replace('<title>',meta+'<title>',1)
+open(os.path.join(D,'..','index.html'),'w').write(s)
+print('ok',len(s))
