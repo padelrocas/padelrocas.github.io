@@ -481,14 +481,6 @@ footer img{height:30px;width:auto}
             <article><a href="https://www.instagram.com/reel/DSnNabNji63/" target="_blank" rel="noopener" aria-label="Video de Andrés Reyes en Instagram"><img src="img/andres.webp" width="240" height="240" alt="Andrés Reyes, profe de pádel"></a><h3>Andrés Reyes</h3><p>Particulares y grupales</p><a class="ig" href="https://www.instagram.com/reel/DSnNabNji63/" target="_blank" rel="noopener">Ver Instagram</a><a class="btn" href="https://wa.me/56940363302?text=Hola%20Andr%C3%A9s!%20Quiero%20agendar%20una%20clase%20de%20p%C3%A1del" target="_blank" rel="noopener">WhatsApp</a></article>
       <article><a href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener" aria-label="Instagram de Pao Castillo"><img src="img/pao.webp" width="240" height="240" alt="Pao Castillo"></a><h3>Pao Castillo</h3><p>Particulares y grupales</p><a class="ig" href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener">Ver Instagram</a><a class="btn" href="https://wa.me/56962501921?text=Hola%20Pao!%20Quiero%20agendar%20una%20clase%20de%20p%C3%A1del" target="_blank" rel="noopener">WhatsApp</a></article>
     </div>
-    <div class="cg">
-      <p class="cgh">Pao en la cancha <a href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener">@paolacastillollanos</a></p>
-      <div class="cgg">
-        <a href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener" aria-label="Video de clase con Pao"><video id="pv" autoplay muted loop playsinline preload="metadata" poster="img/pao-video.jpg" src="img/pao-video.mp4"></video></a>
-        <a href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener"><img src="img/pao-1.webp" width="600" height="600" loading="lazy" alt="Pao en entrenamiento funcional en la cancha"></a>
-        <a href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener"><img src="img/pao-2.webp" width="600" height="600" loading="lazy" alt="Pao preparando una clase"></a>
-        <a href="https://www.instagram.com/paolacastillollanos/" target="_blank" rel="noopener"><img src="img/pao-3.webp" width="600" height="600" loading="lazy" alt="Pao dando clase de pádel"></a>
-      </div>
     </div>
   </div>
 </section>
@@ -602,8 +594,12 @@ footer img{height:30px;width:auto}
   const sb=document.getElementById('spbtn'),so=document.getElementById('spop');
   sb.addEventListener('click',()=>{const o=so.hidden;so.hidden=!o;sb.setAttribute('aria-expanded',o);sb.textContent=o?'Ocultar opciones':'Ver opciones';if(o)so.scrollIntoView({behavior:'smooth',block:'start'});});
   const v=document.getElementById('hv');
-  [v,document.getElementById('pv')].forEach(x=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){x.removeAttribute('autoplay');x.pause();}else x.play().catch(()=>{});});
+  [v,document.getElementById('pv')].filter(Boolean).forEach(x=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){x.removeAttribute('autoplay');x.pause();}else x.play().catch(()=>{});});
   const IG=[["1","Canchas de noche, vista aérea"],["2","Partidos en la cancha central"],["3","Las tres canchas iluminadas"],["4","Logo Club Padel Rocas"],["5","Campeones 2ª fecha Americano 4ta"],["6","Ranking Americano 4ta"]];
+  // Feed automático de Instagram (Behold, plan gratis: 6 posts, se actualiza 1 vez al día). Pegar aquí la URL del feed JSON (https://feeds.behold.so/...). Si falla, quedan las fotos fijas.
+  const BEHOLD=null;
+  if(BEHOLD)fetch(BEHOLD).then(r=>r.ok?r.json():null).then(d=>{const ps=(d&&(d.posts||d))||[];if(!Array.isArray(ps)||!ps.length)return;
+    document.getElementById('igg').innerHTML=ps.slice(0,6).map(p=>{const z=p.sizes&&(p.sizes.medium||p.sizes.small);const src=(z&&z.mediaUrl)||p.thumbnailUrl||p.mediaUrl;return '<a href="'+e(p.permalink||'https://www.instagram.com/padelrocas/')+'" target="_blank" rel="noopener"><img src="'+e(src)+'" width="600" height="600" loading="lazy" alt="'+e((p.prunedCaption||p.caption||'Publicación de @padelrocas').slice(0,90))+'"></a>';}).join('');}).catch(()=>{});
   document.getElementById('igg').innerHTML=IG.map(x=>'<a href="https://www.instagram.com/padelrocas/" target="_blank" rel="noopener"><img src="img/ig/'+x[0]+'.webp" width="600" height="600" loading="lazy" alt="'+e(x[1])+'"></a>').join('');
 }
 </script>
