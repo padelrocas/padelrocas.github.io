@@ -146,20 +146,24 @@ a.tile:focus-visible,.wa:focus-visible{outline:3px solid var(--lime);outline-off
 .amk small strong{font-weight:700}
 .amk em{font:600 12px/1.2 Montserrat,sans-serif;font-style:normal;color:var(--lime);margin-top:2px}
 .amk i{font-style:normal;font-weight:700;font-size:13px;background:var(--lime);color:#18221a;border-radius:99px;padding:6px 12px;align-self:flex-start}
-.amk{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:14px;min-height:360px;padding:16px}
+.amk{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:14px;min-height:360px;padding:16px}
 @media(min-width:760px){.amk{min-height:400px;padding:24px;gap:20px}}
 .amk:has(.cv):after{background:linear-gradient(90deg,rgba(8,24,10,.1) 0%,rgba(8,24,10,.55) 42%,rgba(6,18,8,.9) 100%),linear-gradient(180deg,rgba(8,24,10,0) 45%,rgba(8,24,10,.85) 100%)}
 .amk .lc{display:flex;flex-direction:column;gap:10px}
 .amk .lc .tx{margin-top:auto}
-.amk .tp{display:flex;flex-direction:column;justify-content:center;gap:0}
+.amk .tp{display:flex;flex-direction:column;justify-content:flex-end;gap:0}
+.amk{cursor:default}
+.amk .vb{border:0;font:700 12.5px/1 Montserrat,sans-serif;white-space:nowrap;background:var(--lime);color:#18221a;border-radius:99px;padding:9px 11px;align-self:flex-start;cursor:pointer;margin-top:auto}
+.amk .tp .vb{margin-top:14px}
+.amk .vb:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .amk .tph{font:700 11px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
 .amk .pr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.16)}
 .amk .tph+.pr{border-top:0;padding-top:0}
 .amk .pr .n{font:800 44px/.8 "Barlow Condensed",sans-serif;color:rgba(255,255,255,.45);min-width:.6em;text-align:center}
-.amk .pr .nm{display:block;font:800 clamp(19px,5.4vw,26px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+.amk .pr .nm{display:block;font:800 clamp(19px,5.4vw,26px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;overflow-wrap:break-word;hyphens:none}
 .amk .pr .pt{display:block;margin-top:4px;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.7)}
-.amk .pr.p1 .n{font-size:clamp(80px,22vw,112px);color:var(--lime);text-shadow:0 4px 18px rgba(0,0,0,.35)}
-.amk .pr.p1 .nm{font-size:clamp(28px,8vw,40px)}
+.amk .pr.p1 .n{font-size:clamp(68px,18vw,112px);color:var(--lime);text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.amk .pr.p1 .nm{font-size:clamp(22px,6.3vw,40px)}
 .amk .pr.p1 .pt{font-size:14px;color:var(--lime)}
 .amk .pr.p1{padding-bottom:14px}
 .amk:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
@@ -538,9 +542,9 @@ footer img{height:30px;width:auto}
   const fd=(iso,long)=>{const d=new Date(iso+'T12:00:00');let t=d.toLocaleDateString('es-CL',long?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'short'});return t[0].toUpperCase()+t.slice(1);};
   const pn=p=>p.map(e).join(' / ');
   const photosOf=x=>x.fechas.flatMap(f=>(FOTOS[f.id]||[]).map(src=>({src,f})));
-  const t3=x=>x.ranking.length?'<span class="tp"><span class="tph">Ranking</span>'+x.ranking.slice(0,3).map((r,i,a)=>{let k=i;while(k&&a[k-1].pts===r.pts)k--;return '<span class="pr p'+(k+1)+'"><span class="n">'+(k+1)+'</span><span><span class="nm">'+e(r.n)+'</span><span class="pt">'+r.pts+' PTS</span></span></span>';}).join('')+'</span>':'';
+  const t3=(x,id)=>x.ranking.length?'<span class="tp"><span class="tph">Ranking</span>'+x.ranking.slice(0,3).map((r,i,a)=>{let k=i;while(k&&a[k-1].pts===r.pts)k--;return '<span class="pr p'+(k+1)+'"><span class="n">'+(k+1)+'</span><span><span class="nm">'+e(r.n)+'</span><span class="pt">'+r.pts+' PTS</span></span></span>';}).join('')+'<button class="vb" data-s="'+id+'" data-go="ranking">Ver ranking ›</button></span>':'';
   document.getElementById('amc').innerHTML=['s2','s1'].map(id=>SS.find(x=>x.id===id)).filter(Boolean).map(x=>{const c=SER[x.id],L=x.ranking[0],nx=x.next;
-    return '<button class="amk '+c.cls+'" data-s="'+x.id+'">'+(c.cover?'<img class="cv" src="'+c.cover+'" alt="">':'')+'<span class="lc"><span class="lg"><img class="'+(c.rd?'rd':'')+'" src="'+c.logo+'" alt=""></span><span class="tx"><b>'+e(c.short)+'</b><em>'+(nx?'Próxima: '+fd(nx.date):'Próxima: por definir')+'</em></span><i>Ver ›</i></span>'+t3(x)+'</button>';}).join('');
+    return '<div class="amk '+c.cls+'">'+(c.cover?'<img class="cv" src="'+c.cover+'" alt="">':'')+'<span class="lc"><span class="lg"><img class="'+(c.rd?'rd':'')+'" src="'+c.logo+'" alt=""></span><span class="tx"><b>'+e(c.short)+'</b><em>'+(nx?'Próxima: '+fd(nx.date):'Próxima: por definir')+'</em></span><button class="vb" data-s="'+x.id+'" data-go="fechas">Ver fechas ›</button></span>'+t3(x,x.id)+'</div>';}).join('');
   const dlg=document.getElementById('amd'),amv=document.getElementById('amv');let curS=null,curT='ranking';
   function waIns(x){const nx=x.next;const t=x.mode==='fija'?'Hola! Me inscribo al '+x.name+(nx?' del '+fd(nx.date,1):'')+'.\nYo: \nMi pareja: ':'Hola! Me inscribo al '+x.name+(nx?' del '+fd(nx.date,1):'')+'.\nNombre: ';return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
   function vRanking(x){if(!x.ranking.length)return '<p class="mt">Todavía no hay resultados.</p>';
@@ -566,7 +570,7 @@ footer img{height:30px;width:auto}
     h+='<a class="btn o" href="'+RK+'#'+x.id+'-ranking" target="_blank" rel="noopener">Ver en la página de rankings ›</a>';
     amv.innerHTML=h+'</div>';}
   function openAm(id,t){curS=id;curT=t||'ranking';renderAm();if(!dlg.open){dlg.showModal();document.body.classList.add('lock');}dlg.scrollTop=0;try{history.replaceState(null,'','#am-'+id);}catch(_){}}
-  document.getElementById('amc').addEventListener('click',ev=>{const b=ev.target.closest('.amk');if(b)openAm(b.dataset.s);});
+  document.getElementById('amc').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)openAm(b.dataset.s,b.dataset.go);});
   amv.addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){curT=b.dataset.t;renderAm();return;}const r=ev.target.closest('[data-pd]');if(r){const d=r.nextElementSibling,op=d.hidden;d.hidden=!op;r.setAttribute('aria-expanded',op);}});
   dlg.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}});
   {const m=location.hash.match(/^#am-(s\d)$/);if(m&&SS.some(y=>y.id===m[1]))setTimeout(()=>openAm(m[1]),0);}
