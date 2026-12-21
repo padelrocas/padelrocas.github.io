@@ -510,20 +510,7 @@ footer img{height:30px;width:auto}
 
 <section class="card bn spb" id="auspicios">
   <div><p class="eb">Auspicios</p><h2>¿Tu marca quiere<br>ser parte?</h2><p>Auspicia nuestros americanos y campeonatos, o pon tu marca en el club. Planes para emprendedores locales y para todos los bolsillos.</p></div>
-  <button class="btn" id="spbtn" aria-expanded="false" aria-controls="spop">Ver opciones</button>
-</section>
-<!-- Opciones de auspicio: completar con detalles cuando Cristian las defina -->
-<section class="card wh" id="spop" hidden>
-  <div class="in">
-    <h2 class="ti">Opciones de auspicio</h2>
-    <p class="st">Elige cómo quieres estar en el club</p>
-    <div class="spo">
-      <article><h3>Americanos</h3><p>Tu marca en nuestros americanos.</p></article>
-      <article><h3>Campeonatos</h3><p>Auspicia un campeonato del club.</p></article>
-      <article><h3>Gráfica en el club</h3><p>Tu marca en las canchas y el club.</p></article>
-    </div>
-    <a class="btn" href="https://wa.me/56942905778?text=Hola!%20Quiero%20saber%20de%20los%20auspicios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
-  </div>
+  <a class="btn" href="/auspicios/">Ver opciones</a>
 </section>
 
 <section class="card wh loc" id="ubicacion">
@@ -600,8 +587,6 @@ footer img{height:30px;width:auto}
   {const m=location.hash.match(/^#am-(s\d)$/);if(m&&SS.some(y=>y.id===m[1]))setTimeout(()=>openAm(m[1]),0);}
   document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.d);d.showModal();document.body.classList.add('lock');d.scrollTop=0;}));
   document.querySelectorAll('.dlg').forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('close',()=>document.body.classList.remove('lock'));d.addEventListener('click',e=>{if(e.target===d&&innerWidth>=760)d.close();});});
-  const sb=document.getElementById('spbtn'),so=document.getElementById('spop');
-  sb.addEventListener('click',()=>{const o=so.hidden;so.hidden=!o;sb.setAttribute('aria-expanded',o);sb.textContent=o?'Ocultar opciones':'Ver opciones';if(o)so.scrollIntoView({behavior:'smooth',block:'start'});});
   const v=document.getElementById('hv');
   [v,document.getElementById('pv')].filter(Boolean).forEach(x=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){x.removeAttribute('autoplay');x.pause();}else x.play().catch(()=>{});});
   const IG=[["1","Canchas de noche, vista aérea"],["2","Partidos en la cancha central"],["3","Las tres canchas iluminadas"],["4","Logo Club Padel Rocas"],["5","Campeones 2ª fecha Americano 4ta"],["6","Ranking Americano 4ta"]];
