@@ -334,6 +334,31 @@ footer img{height:30px;width:auto}
 .sc svg{width:40px;height:40px;padding:8px;border-radius:50%;flex:0 0 auto}
 .sc.ig svg{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
 .sc.fb svg{background:#1877F2;padding:7px}
+.fls{display:flex;flex-direction:column;gap:10px}
+.fe{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(18,38,26,.05);overflow:hidden}
+.fe summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px;min-height:44px}
+.fe summary::-webkit-details-marker{display:none}
+.fe summary:after,.fe[open] summary:after{content:none}
+.fe summary{flex-direction:row;text-align:left}
+.fsm{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fdt{font:800 22px/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.fw{font-size:13px;font-weight:600;color:var(--cg)}.fw.mt{color:var(--mut)}
+.fch{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#eef1e8;position:relative;transition:transform .2s}
+.fch:before{content:"";position:absolute;left:11px;top:9px;width:8px;height:8px;border-right:2.5px solid var(--cg);border-bottom:2.5px solid var(--cg);transform:rotate(45deg)}
+.fe[open] .fch{transform:rotate(180deg)}
+.fbd{padding:0 16px 16px;border-top:1px solid var(--line)}
+.dt2{font:800 18px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:16px 0 8px}
+.fpl{margin:0;padding:0;list-style:none;counter-reset:fp}
+.fpl li{counter-increment:fp;display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.fpl li:last-child{border-bottom:0}
+.fpl li:before{content:counter(fp);flex:0 0 22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font:700 12px/22px Montserrat,sans-serif;text-align:center}
+.ftn{margin-bottom:12px}
+.ftt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.fmc{border:1px solid var(--line);border-radius:12px;padding:8px 12px 6px;margin-bottom:8px;background:#fafaf7}
+.fct{display:inline-block;font:700 10px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--g);color:var(--lime);border-radius:99px;padding:4px 8px;margin-bottom:6px}
+.ftm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:14px;color:var(--ink)}
+.ftm b{font:800 20px/1 "Barlow Condensed",sans-serif;min-width:18px;text-align:right;color:var(--mut)}
+.ftm.w{font-weight:700;color:var(--cg)}.ftm.w b{color:var(--cg)}
 </style>
 </head>
 <body>
@@ -523,19 +548,21 @@ footer img{height:30px;width:auto}
       '<p class="mt sm">Toca un jugador para ver de dónde salen sus puntos. '+(x.intl?'Puntos por lugar en cada fecha, +10 por quedarse al asado.':'Puntos por el lugar de la pareja en cada fecha más los partidos ganados.')+'</p>';}
   function pDet(r){const ev=r.det||[];if(!ev.length)return '<p class="pdn">Todavía no juega ninguna fecha.</p>';
     return ev.map(v=>{const t=v.L.reduce((a,x)=>a+x[1],0);return '<div class="pde"><div class="pdh"><span><b>'+fd(v.d)+'</b> '+e(v.s)+'</span><b>'+t+'</b></div>'+v.L.map(x=>'<div class="pdl"><span>'+e(x[0])+'</span><span>'+x[1]+'</span></div>').join('')+'</div>';}).join('')+'<div class="pdt"><span>Total</span><b>'+r.pts+' pts</b></div>';}
-  function vFecha(x,f){const P=f.pairs;let h='<details class="fe"'+(f===x.fechas[0]?' open':'')+'><summary><span class="fdt">'+fd(f.date,1)+'</span>'+(f.winner!=null?'<span class="fw">🏆 '+pn(P[f.winner])+'</span>':'<span class="fw mt">'+(f.played?'':'Por jugar')+'</span>')+'</summary>';
+  function vFecha(x,f){const P=f.pairs;
+    let h='<details class="fe"><summary><span class="fsm"><span class="fdt">'+fd(f.date,1)+'</span>'+(f.winner!=null?'<span class="fw">🏆 '+pn(P[f.winner])+'</span>':'<span class="fw mt">'+(f.played?'Jugada':'Por jugar')+'</span>')+'</span><span class="fch" aria-hidden="true"></span></summary><div class="fbd">';
     const ph=FOTOS[f.id]||[];if(ph.length)h+='<div class="fph">'+ph.map(src=>'<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Foto del americano" loading="lazy"></a>').join('')+'</div>';
-    if(f.table.length)h+='<p class="dt2">Tabla del día</p><div class="dtb">'+f.table.map((r,i)=>'<div><span class="ps">'+(i+1)+'°</span><span class="nm">'+pn(P[r.i])+'</span><span>'+r.pg+'/'+r.pj+'</span><span>'+(r.gf-r.gc>0?'+':'')+(r.gf-r.gc)+'</span></div>').join('')+'</div>';
-    else h+='<p class="dt2">Parejas</p><div class="dtb">'+P.map(p=>'<div><span class="nm">'+pn(p)+'</span></div>').join('')+'</div>';
-    h+='<p class="dt2">Partidos</p>'+f.rounds.map((r,ri)=>'<div class="rd"><span class="rn">Ronda '+(ri+1)+'</span>'+r.map(m=>{const sc=m[2],w=sc?(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1):-1;return '<div class="mt2"><span class="'+(w===0?'w':'')+'">'+pn(P[m[0]])+'</span><b>'+(sc?sc[0]+'-'+sc[1]:'vs')+'</b><span class="'+(w===1?'w':'')+'">'+pn(P[m[1]])+'</span></div>';}).join('')+'</div>').join('');
-    return h+'</details>';}
+    h+='<p class="dt2">Parejas inscritas</p><ol class="fpl">'+P.map(p=>'<li>'+pn(p)+'</li>').join('')+'</ol>';
+    if(f.rounds.length)h+='<p class="dt2">Partidos</p>'+f.rounds.map((r,ri)=>'<div class="ftn"><p class="ftt">Turno '+(ri+1)+'</p>'+r.map((m,mi)=>{const sc=m[2],w=sc?(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1):-1;
+      const tm=k=>'<div class="ftm'+(w===k?' w':'')+'"><span>'+pn(P[m[k]])+'</span><b>'+(sc?sc[k]:'–')+'</b></div>';
+      return '<div class="fmc"><span class="fct">Cancha '+(mi+1)+'</span>'+tm(0)+tm(1)+'</div>';}).join('')+'</div>').join('');
+    return h+'</div></details>';}
   function vFotos(x){const ph=photosOf(x);if(!ph.length)return '<p class="mt">Pronto vas a ver aquí las fotos de cada fecha.</p>';
     return '<div class="gal">'+ph.map(o=>'<a href="'+o.src+'" target="_blank" rel="noopener"><img src="'+o.src+'" alt="Foto del americano del '+fd(o.f.date)+'" loading="lazy"><span>'+fd(o.f.date)+'</span></a>').join('')+'</div>';}
   function renderAm(){const x=SS.find(y=>y.id===curS);if(!x)return;const c=SER[x.id],nx=x.next;
     let h='<div class="amh '+c.cls+'">'+(c.cover?'<img class="cv" src="'+c.cover+'" alt="">':'')+'<img class="lgo'+(c.rd?' rd':'')+'" src="'+c.logo+'" alt=""><h2>'+e(x.name)+'</h2></div><div class="db">';
     h+='<div class="nxb"><p class="eb2">Próxima fecha</p><p class="nd">'+(nx?fd(nx.date,1):'Por definir')+'</p>'+(nx&&nx.players&&nx.players.length?'<p class="mt sm">'+nx.players.length+' inscritos</p>':'')+'</div>';
     h+='<div class="tabs" role="tablist">'+[['ranking','Ranking'],['fechas','Fechas'],['fotos','Fotos']].map(t=>'<button role="tab" aria-selected="'+(curT===t[0])+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
-    h+=curT==='ranking'?vRanking(x):curT==='fechas'?(x.fechas.length?x.fechas.map(f=>vFecha(x,f)).join(''):'<p class="mt">Todavía no hay fechas.</p>'):vFotos(x);
+    h+=curT==='ranking'?vRanking(x):curT==='fechas'?(x.fechas.length?'<div class="fls">'+x.fechas.slice().reverse().map(f=>vFecha(x,f)).join('')+'</div>':'<p class="mt">Todavía no hay fechas.</p>'):vFotos(x);
     h+='<a class="btn o" href="'+RK+'#'+x.id+'-ranking" target="_blank" rel="noopener">Ver en la página de rankings ›</a>';
     amv.innerHTML=h+'</div>';}
   function openAm(id,t){curS=id;curT=t||'ranking';renderAm();if(!dlg.open){dlg.showModal();document.body.classList.add('lock');}dlg.scrollTop=0;try{history.replaceState(null,'','#am-'+id);}catch(_){}}
