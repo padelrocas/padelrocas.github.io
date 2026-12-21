@@ -129,7 +129,7 @@
    "active": true
   }
  ],
- "savedAt": 1797611361761,
+ "savedAt": 1797886504339,
  "series": [
   {
    "id": "s1",
@@ -264,7 +264,11 @@
     }
    },
    "scoring": "intl",
-   "amistosos": []
+   "amistosos": [],
+   "next": {
+    "date": "2026-12-23",
+    "players": []
+   }
   },
   {
    "id": "s2",
@@ -536,18 +540,5 @@
    }
   }
  ],
- "wa": "+56957794647",
- "ui": {
-  "t": 1797611361761,
-  "cur": "s2",
-  "tab": "fechas",
-  "curFecha": null,
-  "attend": [],
-  "todayDate": "2026-12-18",
-  "draft": null,
-  "courtsSel": null,
-  "teamSel": [],
-  "editId": null,
-  "msg": "Fecha borrada"
- }
+ "wa": "+56957794647"
 }
