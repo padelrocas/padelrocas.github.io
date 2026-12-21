@@ -597,7 +597,7 @@ footer img{height:30px;width:auto}
   [v,document.getElementById('pv')].filter(Boolean).forEach(x=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){x.removeAttribute('autoplay');x.pause();}else x.play().catch(()=>{});});
   const IG=[["1","Canchas de noche, vista aérea"],["2","Partidos en la cancha central"],["3","Las tres canchas iluminadas"],["4","Logo Club Padel Rocas"],["5","Campeones 2ª fecha Americano 4ta"],["6","Ranking Americano 4ta"]];
   // Feed automático de Instagram (Behold, plan gratis: 6 posts, se actualiza 1 vez al día). Pegar aquí la URL del feed JSON (https://feeds.behold.so/...). Si falla, quedan las fotos fijas.
-  const BEHOLD=null;
+  const BEHOLD='https://feeds.behold.so/MgO3zM3czitYM8tNpCJb';
   if(BEHOLD)fetch(BEHOLD).then(r=>r.ok?r.json():null).then(d=>{const ps=(d&&(d.posts||d))||[];if(!Array.isArray(ps)||!ps.length)return;
     document.getElementById('igg').innerHTML=ps.slice(0,6).map(p=>{const z=p.sizes&&(p.sizes.medium||p.sizes.small);const src=(z&&z.mediaUrl)||p.thumbnailUrl||p.mediaUrl;return '<a href="'+e(p.permalink||'https://www.instagram.com/padelrocas/')+'" target="_blank" rel="noopener"><img src="'+e(src)+'" width="600" height="600" loading="lazy" alt="'+e((p.prunedCaption||p.caption||'Publicación de @padelrocas').slice(0,90))+'"></a>';}).join('');}).catch(()=>{});
   document.getElementById('igg').innerHTML=IG.map(x=>'<a href="https://www.instagram.com/padelrocas/" target="_blank" rel="noopener"><img src="img/ig/'+x[0]+'.webp" width="600" height="600" loading="lazy" alt="'+e(x[1])+'"></a>').join('');
