@@ -376,9 +376,10 @@ footer img{height:30px;width:auto}
 @media(min-width:760px){#valores.card{padding:36px 56px 28px}}
 .dtp{font:700 10px/1 Montserrat,sans-serif;letter-spacing:.08em;background:var(--lime);color:#18221a;border-radius:99px;padding:3px 7px;vertical-align:middle;margin-left:6px}
 .tdy{border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tdh,.tdr{display:grid;grid-template-columns:30px minmax(0,1fr) 30px 38px;gap:6px;align-items:center;padding:9px 12px}
+.tdh,.tdr{display:grid;grid-template-columns:28px minmax(0,1fr) 26px 32px 34px;gap:6px;align-items:center;padding:9px 12px}
 .tdh{font-size:11px;font-weight:700;color:var(--mut);background:#f4f5f0}
-.tdh span:nth-child(n+3),.tdr span:nth-child(3),.tdr b{text-align:right}
+.tdh span:nth-child(n+3),.tdr span:nth-child(n+3),.tdr b{text-align:right}
+.tdr span:nth-child(4){color:var(--mut);font-size:13px}
 .tdr{border-top:1px solid var(--line);font-size:14px}
 .tdr .ps{font-weight:700;color:var(--mut)}
 .tdr .nm{font-weight:600}
@@ -574,7 +575,7 @@ footer img{height:30px;width:auto}
   function vFecha(x,f){const P=f.pairs;
     let h='<details class="fe"><summary><span class="fsm"><span class="fdt">'+fd(f.date,1)+'</span>'+(f.winner!=null?'<span class="fw">🏆 '+pn(P[f.winner])+'</span>':'<span class="fw mt">'+(f.played?'Jugada':'Por jugar')+'</span>')+'</span><span class="fch" aria-hidden="true"></span></summary><div class="fbd">';
     const ph=FOTOS[f.id]||[];if(ph.length)h+='<div class="fph">'+ph.map(src=>'<a href="'+src+'" target="_blank" rel="noopener"><img src="'+src+'" alt="Foto del americano" loading="lazy"></a>').join('')+'</div>';
-    if(f.table&&f.table.length)h+='<p class="dt2">Tabla del día'+(f.complete===false?' <span class="dtp">en juego</span>':'')+'</p><div class="tdy"><div class="tdh"><span>#</span><span>Pareja</span><span>PG</span><span>Pts</span></div>'+f.table.map((r,i)=>'<div class="tdr'+(i===0&&f.complete!==false?' tw':'')+'"><span class="ps">'+(i===0&&f.complete!==false?'🏆':(i+1)+'°')+'</span><span class="nm">'+pn(P[r.i])+'</span><span>'+r.pg+'</span><b>'+(r.pts!=null?r.pts:'')+'</b></div>').join('')+'</div>';
+    if(f.table&&f.table.length)h+='<p class="dt2">Tabla del día'+(f.complete===false?' <span class="dtp">en juego</span>':'')+'</p><div class="tdy"><div class="tdh"><span>#</span><span>Pareja</span><span>PG</span><span>DG</span><span>Pts</span></div>'+f.table.map((r,i)=>'<div class="tdr'+(i===0&&f.complete!==false?' tw':'')+'"><span class="ps">'+(i===0&&f.complete!==false?'🏆':(i+1)+'°')+'</span><span class="nm">'+pn(P[r.i])+'</span><span>'+r.pg+'</span><span>'+((r.gf-r.gc)>0?'+':'')+(r.gf-r.gc)+'</span><b>'+(r.pts!=null?r.pts:'')+'</b></div>').join('')+'</div>';
     else h+='<p class="dt2">Parejas inscritas</p><ol class="fpl">'+P.map(p=>'<li>'+pn(p)+'</li>').join('')+'</ol>';
     if(f.rounds.length)h+='<p class="dt2">Partidos</p>'+f.rounds.map((r,ri)=>'<div class="ftn"><p class="ftt">Turno '+(ri+1)+'</p>'+r.map((m,mi)=>{const sc=m[2],w=sc?(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1):-1;
       const tm=k=>'<div class="ftm'+(w===k?' w':'')+'"><span>'+pn(P[m[k]])+'</span><b>'+(sc?sc[k]:'–')+'</b></div>';
