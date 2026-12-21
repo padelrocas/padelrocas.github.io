@@ -80,10 +80,18 @@ header.hero{position:relative;overflow:hidden;display:flex;flex-direction:column
 .rkbtn .chev{color:var(--muted);font-size:12px}
 .pldet{margin:10px 0 2px;background:var(--bg);border-radius:10px;padding:4px 8px}
 .pldet .dwrap{margin:0}
+.fpl{display:flex;flex-direction:column;gap:8px}
+.fpr{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--court);border-radius:12px;background:var(--soft,#e8efe3)}
+.fpn{width:26px;height:26px;border-radius:50%;background:var(--court);color:var(--court-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:0 0 auto}
+.fpt{flex:1;min-width:0;font-weight:600}
 .armar{display:flex;flex-direction:column;gap:12px}
 .stp{display:flex;align-items:center;gap:10px;margin-top:6px}
 .stp h3{margin:0;font:700 17px var(--display);text-transform:uppercase;letter-spacing:.3px}
 .stpn{width:28px;height:28px;border-radius:50%;background:var(--court);color:var(--court-ink);display:grid;place-items:center;font-weight:700;flex:0 0 auto}
+.tmw{position:relative;display:flex}
+.tmw .pick{flex:1;padding-right:46px}
+.tmed{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--court);font:600 16px var(--body);cursor:pointer}
+.tedit{border-style:solid;border-color:var(--court);background:var(--soft)}
 .addrow{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:12px}
 .savebar{display:flex;gap:10px;margin-top:8px}
 .btn.big{flex:1;padding:16px;font-size:17px}
@@ -273,6 +281,7 @@ html,body{overflow-x:hidden}
 .row>.field{flex:1 1 140px;width:auto}
 .card{min-width:0}
 .wrap>*{min-width:0;max-width:100%}
+.pdel{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card,#fff);color:var(--bad,#b42318);font:700 20px/1 var(--body);cursor:pointer;display:grid;place-items:center;padding:0}
 .toggle{font-size:13px;display:flex;align-items:center;gap:5px;color:var(--muted);white-space:nowrap}
 .rk td:nth-child(3){color:var(--court)}
 .rk tr.inv td{color:var(--muted)}
@@ -288,10 +297,15 @@ textarea.copy{width:100%;min-height:160px;font:13px/1.4 ui-monospace,monospace;p
 </head>
 <body>
 <div id="root"></div>
-<script id="state" type="application/json">{"players":[{"id":"p1","name":"Cristian Mendoza","guest":false,"active":true},{"id":"p2","name":"Axcel Lopez","guest":false,"active":true},{"id":"p3","name":"Felo Amigo","guest":false,"active":true},{"id":"p4","name":"Higinio Bustos","guest":false,"active":true},{"id":"p5","name":"Osvaldo Meza","guest":false,"active":true},{"id":"p6","name":"Flaco Peñailillo","guest":false,"active":true},{"id":"p7","name":"Richard Lopez","guest":false,"active":true},{"id":"p8","name":"Roro Flores","guest":false,"active":true},{"id":"p9","name":"Samyr Musa","guest":false,"active":true},{"id":"p10","name":"Tomás De la Sotta","guest":false,"active":true},{"id":"p11","name":"Ernesto Cabello","guest":false,"active":true},{"id":"p1795194643015","name":"Nicolas Alvarez","full":"","guest":false,"active":false},{"id":"p1795194661848","name":"Pancho Garcia","full":"","guest":false,"active":false},{"id":"p1795535860438","name":"Andres Ovalle","full":"","guest":false,"active":true},{"id":"p1795537774305","name":"German Valdes","full":"","guest":false,"active":true},{"id":"p1795539640808","name":"Carlos Piña","full":"","guest":false,"active":false},{"id":"p1796991624716","name":"Jimmy Perez","full":"","guest":false,"active":true},{"id":"p1797256277094","name":"Kevin Robinson","guest":false,"active":true},{"id":"p1797270252939","name":"Danilo","guest":false,"active":true}],"savedAt":1797271530426,"series":[{"id":"s1","name":"Pádel y Asado","fechas":[{"id":"f2","date":"2026-11-19","courts":2,"pairs":[["p1","p4"],["p9","p5"],["p8","p6"],["p3","p11"]],"results":{"0-0":[4,3],"0-1":[3,4],"1-0":[2,6],"1-1":[6,1],"2-0":[4,5],"2-1":[3,4]},"asado":["p1","p9","p5","p8","p6","p3","p11"]},{"id":"f1796910000000","date":"2026-12-10","courts":2,"pairs":[["p1","p3"],["p5","p1796991624716"],["p8","p9"],["p1795535860438","p11"]],"results":{"0-0":[3,6],"0-1":[6,2],"1-0":[6,1],"1-1":[6,1],"2-0":[5,4],"2-1":[3,5]},"asado":["p1","p3","p5","p1796991624716","p9","p11"]}],"points":{"c2":{"part":1,"win":2,"first":""},"c3":{"part":1,"win":3,"first":""}},"scoring":"intl","amistosos":[]},{"id":"s2","name":"Americanos 4ta","mode":"fija","teams":[{"id":"tmxnbybpb","p":["p2","p5"]},{"id":"tmxnbzwhv","p":["p1797256277094","p8"]},{"id":"tmxnc21ul","p":["p1795535860438","p11"]},{"id":"tmxnc2e73","p":["p6","p3"]},{"id":"tmxnjvjeh","p":["p9","p1795537774305"]},{"id":"tmxnkb7sa","p":["p1797270252939","p7"]}],"fechas":[{"id":"f1795539991257","date":"2026-11-26","courts":3,"pairs":[["p7","p5"],["p6","p3"],["p1795535860438","p11"],["p1795539640808","p1795537774305"],["p4","p2"],["p1795194661848","p1795194643015"]],"results":{"0-0":[2,6],"0-1":[2,4],"0-2":[3,4],"1-0":[6,0],"1-1":[5,5,1],"1-2":[1,6],"2-0":[5,3],"2-1":[4,3],"2-2":[6,4],"3-0":[4,3],"3-1":[5,2],"3-2":[5,5,1],"4-0":[4,3],"4-1":[3,5],"4-2":[2,5]}},{"id":"f1797270365249","date":"2026-12-14","courts":3,"pairs":[["p9","p1795537774305"],["p1795535860438","p11"],["p1797270252939","p7"],["p1797256277094","p8"],["p2","p5"],["p6","p3"]],"results":{}}],"points":{"c2":{"part":"","win":2,"first":""},"c3":{"part":"","win":3,"first":""}},"next":{"date":"2026-12-17","players":["p2","p5","p1797256277094","p8","p1795535860438","p11","p6","p3","p9","p1795537774305","p1797270252939","p7"]}},{"id":"s3","name":"Escalerilla Mujeres","mode":"escalerilla","fechas":[],"points":{"c2":{"part":"","win":2,"first":""},"c3":{"part":"","win":3,"first":""}}}],"wa":"+56957794647"}</script>
+<script id="state" type="application/json">{"players":[{"id":"p1","name":"Cristian Mendoza","guest":false,"active":true},{"id":"p2","name":"Axcel Lopez","guest":false,"active":true},{"id":"p3","name":"Felo Amigo","guest":false,"active":true},{"id":"p4","name":"Higinio Bustos","guest":false,"active":true},{"id":"p5","name":"Osvaldo Meza","guest":false,"active":true},{"id":"p6","name":"Flaco Peñailillo","guest":false,"active":true},{"id":"p7","name":"Richard Lopez","guest":false,"active":true},{"id":"p8","name":"Roro Flores","guest":false,"active":true},{"id":"p9","name":"Samyr Musa","guest":false,"active":true},{"id":"p10","name":"Tomás De la Sotta","guest":false,"active":true},{"id":"p11","name":"Ernesto Cabello","guest":false,"active":true},{"id":"p1795194643015","name":"Nicolas Alvarez","full":"","guest":false,"active":true},{"id":"p1795194661848","name":"Pancho Garcia","full":"","guest":false,"active":true},{"id":"p1795535860438","name":"Andres Ovalle","full":"","guest":false,"active":true},{"id":"p1795537774305","name":"German Valdes","full":"","guest":false,"active":true},{"id":"p1795539640808","name":"Carlos Piña","full":"","guest":false,"active":true},{"id":"p1796991624716","name":"Jimmy Perez","full":"","guest":false,"active":true},{"id":"p1797256277094","name":"Kevin Robinson","guest":false,"active":true},{"id":"p1797270252939","name":"Danilo","guest":false,"active":false,"deleted":true},{"id":"p1797446997659","name":"Camilo Gael","full":"","guest":false,"active":true}],"savedAt":1797611361761,"series":[{"id":"s1","name":"Pádel y Asado","fechas":[{"id":"f2","date":"2026-11-19","courts":2,"pairs":[["p1","p4"],["p9","p5"],["p8","p6"],["p3","p11"]],"results":{"0-0":[4,3],"0-1":[3,4],"1-0":[2,6],"1-1":[6,1],"2-0":[4,5],"2-1":[3,4]},"asado":["p1","p9","p5","p8","p6","p3","p11"]},{"id":"f1796910000000","date":"2026-12-10","courts":2,"pairs":[["p1","p3"],["p5","p1796991624716"],["p8","p9"],["p1795535860438","p11"]],"results":{"0-0":[3,6],"0-1":[6,2],"1-0":[6,1],"1-1":[6,1],"2-0":[5,4],"2-1":[3,5]},"asado":["p1","p3","p5","p1796991624716","p9","p11"]}],"points":{"c2":{"part":1,"win":2,"first":""},"c3":{"part":1,"win":3,"first":""}},"scoring":"intl","amistosos":[]},{"id":"s2","name":"Americanos 4ta","mode":"fija","teams":[{"id":"tmxnbybpb","p":["p1795194661848","p5"]},{"id":"tmxnbzwhv","p":["p1797256277094","p8"]},{"id":"tmxnc21ul","p":["p1795535860438","p11"]},{"id":"tmxnc2e73","p":["p6","p3"]},{"id":"tmxnjvjeh","p":["p9","p1795537774305"]},{"id":"tmxnkb7sa","p":["p1797446997659","p7"]}],"fechas":[{"id":"f1795539991257","date":"2026-11-26","courts":3,"pairs":[["p7","p5"],["p6","p3"],["p1795535860438","p11"],["p1795539640808","p1795537774305"],["p4","p2"],["p1795194661848","p1795194643015"]],"results":{"0-0":[2,6],"0-1":[2,4],"0-2":[3,4],"1-0":[6,0],"1-1":[5,5,1],"1-2":[1,6],"2-0":[5,3],"2-1":[4,3],"2-2":[6,4],"3-0":[4,3],"3-1":[5,2],"3-2":[5,5,1],"4-0":[4,3],"4-1":[3,5],"4-2":[2,5]}},{"id":"f1797270365249","date":"2026-12-17","courts":3,"pairs":[["p1795194661848","p5"],["p1797256277094","p8"],["p1795535860438","p11"],["p6","p3"],["p9","p1795537774305"],["p1797446997659","p7"]],"results":{"0-0":[3,5],"0-1":[3,4],"0-2":[5,3],"1-0":[5,3],"1-1":[2,5],"1-2":[1,6],"2-0":[6,2],"2-1":[2,4],"2-2":[6,2],"3-0":[5,3],"3-1":[6,2],"3-2":[3,5],"4-0":[6,2],"4-1":[2,6],"4-2":[5,4]}}],"points":{"c2":{"part":"","win":2,"first":""},"c3":{"part":"","win":3,"first":""}}},{"id":"s3","name":"Escalerilla Mujeres","mode":"escalerilla","fechas":[],"points":{"c2":{"part":"","win":2,"first":""},"c3":{"part":"","win":3,"first":""}}}],"wa":"+56957794647","ui":{"t":1797611361761,"cur":"s2","tab":"fechas","curFecha":null,"attend":[],"todayDate":"2026-12-18","draft":null,"courtsSel":null,"teamSel":[],"editId":null,"msg":"Fecha borrada"}}</script>
 <script id="app">const HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Club Pádel Rocas · Rankings</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">\n';
 function migrate(s){if(s&&!s.series){s.series=[{id:'s1',name:'Americanos 4ta',fechas:s.fechas||[],points:s.points}];delete s.fechas;delete s.points;}return s;}
 let state=migrate(JSON.parse(document.getElementById('state').textContent));
+state.players.forEach(p=>{if(!p.deleted)p.active=true;});
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
+  if(el.dataset.delpl){confirmDel='pl'+el.dataset.delpl;render();return;}
+  if(el.dataset.delplok){const p=P(el.dataset.delplok);p.deleted=true;p.active=false;confirmDel=null;save(p.name+' borrado');return;}
+});
 let cur=null, curFecha=null, showBases=false;
 function SR(){return state.series.find(x=>x.id===cur)||state.series[0];}
 let artifactApi=null, storageMode='cargando';
@@ -497,6 +511,16 @@ async function save(msg){
 
 // ---------- Parejas del día ----------
 let teamSel=new Set();
+let teamEdit=null;
+function teamEditBox(s){const t=(s.teams||[]).find(x=>x.id===teamEdit);if(!t)return '';
+  const used=new Set([].concat(...s.teams.filter(x=>x.id!==t.id).map(x=>x.p)));
+  const opts=v=>state.players.filter(p=>(p.active!==false&&!used.has(p.id))||t.p.includes(p.id)).sort((x,y)=>x.name.localeCompare(y.name,'es')).map(p=>'<option value="'+p.id+'"'+(p.id===v?' selected':'')+'>'+esc(p.name)+'</option>').join('');
+  return '<div class="addrow tedit"><b>Cambiar pareja: '+nm(t.p[0])+' / '+nm(t.p[1])+'</b><span class="muted">Cambia el jugador que corresponda y guarda.</span><div class="grid2"><select class="field" id="eA" aria-label="Jugador 1">'+opts(t.p[0])+'</select><select class="field" id="eB" aria-label="Jugador 2">'+opts(t.p[1])+'</select></div><div class="row"><button class="btn primary" id="saveTeamEd">Guardar cambio</button><button class="btn" id="cancelTeamEd">Cancelar</button>'+(confirmDel==='team'+t.id?'<button class="btn danger" data-delteam="'+t.id+'">Sí, borrar pareja</button>':'<button class="btn danger" data-del="team'+t.id+'">Borrar pareja</button>')+'</div></div>';}
+function addTeamX(){const s=SR();const a=document.getElementById('tA').value,b=document.getElementById('tB').value;if(!a||!b||a===b){toast('Elige dos jugadores distintos');return;}s.teams=s.teams||[];const t={id:'t'+Math.random().toString(36).slice(2,9),p:[a,b]};s.teams.push(t);teamSel.add(t.id);draft=null;save('Pareja agregada');}
+function saveTeamEd(){const s=SR(),t=(s.teams||[]).find(x=>x.id===teamEdit);if(!t)return;const a=document.getElementById('eA').value,b=document.getElementById('eB').value;if(!a||!b||a===b){toast('Elige dos jugadores distintos');return;}
+  const old=pairKey(t.p[0],t.p[1]);t.p=[a,b];
+  s.fechas.forEach(f=>{if(played(f))return;f.pairs=f.pairs.map(p=>pairKey(p[0],p[1])===old?[a,b]:p);});
+  teamEdit=null;confirmDel=null;draft=null;save('Pareja actualizada: '+P(a).name+' / '+P(b).name);}
 function isFija(){return SR().mode==='fija';}
 function armarOld(){
   const ids=[...attend];
@@ -720,7 +744,15 @@ function pairsHTML(f,swappable,counts){
 }
 let editId=null;
 function stepH(n,t){return '<div class="stp"><span class="stpn">'+n+'</span><h3>'+t+'</h3></div>';}
-function selTeams(){const s=SR();return (s.teams||[]).filter(t=>teamSel.has(t.id));}
+let fpairs=[], fpSel=['',''];
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='fpA'||t.id==='fpB'){fpSel[t.id==='fpA'?0:1]=t.value;render();}});
+function selTeams(){return fpairs.map((p,i)=>({id:'fp'+i,p}));}
+function lastPairs(){const L=SR().fechas.filter(f=>f.id!==editId).sort((a,b)=>a.date<b.date?1:-1)[0];return L?L.pairs:null;}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;
+  if(el.id==='addFP'){const a=document.getElementById('fpA').value,b=document.getElementById('fpB').value;if(!a||!b||a===b){toast('Elige los dos jugadores');return;}fpairs.push([a,b]);fpSel=['',''];render();return;}
+  if(el.dataset.rmfp!==undefined){fpairs.splice(+el.dataset.rmfp,1);render();return;}
+  if(el.id==='lastFP'){const L=lastPairs();if(L)fpairs=L.map(p=>p.slice());render();return;}
+});
 function draftKey(ids){return ids.slice().sort().join(',');}
 function armarState(){
   const s=SR(), fija=isFija();
@@ -740,19 +772,21 @@ function upcoming(){const s=SR();const L=s.fechas.filter(f=>!played(f)).sort((a,
 function viewHoy(){
   const s=SR(), A=armarState(), fija=A.fija;
   let st,cls='warn';
-  if(fija){if(!(s.teams||[]).length)st='Agrega las parejas abajo';else if(A.n<4)st=A.n+' pareja'+(A.n===1?'':'s')+' marcada'+(A.n===1?'':'s')+(A.n?' · con 4 o más se arman los partidos':'');else{st=A.n+' parejas · '+A.courts+' canchas · '+schedule(A.n,A.courts).length+' turnos'+(A.n%2?' (descansa una por turno)':'');cls='ok';}}
+  if(fija){if(!fpairs.length)st='Agrega las parejas que juegan';else if(A.n<4)st=A.n+' pareja'+(A.n===1?'':'s')+' agregada'+(A.n===1?'':'s')+(A.n?' · con 4 o más se arman los partidos':'');else{st=A.n+' parejas · '+A.courts+' canchas · '+schedule(A.n,A.courts).length+' turnos'+(A.n%2?' (descansa una por turno)':'');cls='ok';}}
   else{const n=A.n;if(n===0)st='Marca quiénes juegan';else if(n%2)st=n+' jugadores · falta 1 para armar parejas';else if(n<8)st=n+' jugadores · faltan '+(8-n)+' para 2 canchas';else{st=n+' jugadores · '+(n/2)+' parejas · '+A.courts+' canchas';cls='ok';}}
   const ed=editId?(upcoming().find(x=>x.id===editId)||null):null;
   let h='<div class="card armar">'+(editId?'<div class="editbar">Editando la fecha del <b>'+fmtDate(ed?ed.date:todayDate)+'</b></div>':'<h2>Armar nueva fecha</h2>');
   h+=stepH(1,'Día')+'<input type="date" class="field" id="fdate" value="'+todayDate+'" aria-label="Día del americano">';
   if(fija){
-    const used=new Set([].concat(...(s.teams||[]).map(t=>t.p)));
-    const opt=()=>'<option value="">Elegir jugador</option>'+state.players.filter(p=>p.active!==false&&!used.has(p.id)).sort((x,y)=>x.name.localeCompare(y.name,'es')).map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
+    const used=new Set([].concat(...fpairs));
+    fpSel=fpSel.map(v=>used.has(v)?'':v);
+    const opt=i=>'<option value="">Elegir jugador</option>'+state.players.filter(p=>p.active!==false&&!used.has(p.id)&&p.id!==fpSel[1-i]).sort((x,y)=>x.name.localeCompare(y.name,'es')).map(p=>'<option value="'+p.id+'"'+(fpSel[i]===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('');
+    const LP=lastPairs();
     h+=stepH(2,'Parejas que juegan')+
-      '<div class="grid2">'+(s.teams||[]).map(t=>'<label class="pick'+(teamSel.has(t.id)?' on':'')+'"><input type="checkbox" data-team="'+t.id+'"'+(teamSel.has(t.id)?' checked':'')+'>'+nm(t.p[0])+' / '+nm(t.p[1])+'</label>').join('')+'</div>'+
-      '<div class="addrow"><span class="muted">Agregar pareja nueva</span><div class="grid2"><select class="field" id="tA" aria-label="Jugador 1">'+opt()+'</select><select class="field" id="tB" aria-label="Jugador 2">'+opt()+'</select></div><button class="btn" id="addTeam">+ Agregar pareja</button></div>'+
-      '<details class="qadd"><summary>Jugador nuevo o borrar parejas</summary><div class="qgrid"><input class="field" id="qName2" placeholder="Nombre y apellido del jugador nuevo"><button class="btn" id="qAdd2">Agregar jugador</button>'+
-      ((s.teams||[]).length?'<p class="muted" style="margin:6px 0 0">Borrar una pareja de la lista:</p><div class="chips">'+(s.teams||[]).map(t=>'<button class="linkbtn" data-delteam="'+t.id+'">'+nm(t.p[0])+' / '+nm(t.p[1])+' ✕</button>').join('')+'</div>':'')+'</div></details>';
+      (fpairs.length?'<div class="fpl">'+fpairs.map((p,i)=>'<div class="fpr"><span class="fpn">'+(i+1)+'</span><span class="fpt">'+nm(p[0])+' / '+nm(p[1])+'</span><button class="pdel" data-rmfp="'+i+'" aria-label="Quitar pareja '+esc(P(p[0]).name+' / '+P(p[1]).name)+'">✕</button></div>').join('')+'</div>':'<p class="muted" style="margin:0">Todavía no hay parejas. Elige los dos jugadores y toca "Agregar pareja".</p>')+
+      '<div class="addrow"><span class="muted">Pareja '+(fpairs.length+1)+'</span><div class="grid2"><select class="field" id="fpA" aria-label="Jugador 1">'+opt(0)+'</select><select class="field" id="fpB" aria-label="Jugador 2">'+opt(1)+'</select></div><button class="btn primary" id="addFP">+ Agregar pareja</button></div>'+
+      (!fpairs.length&&LP&&!editId?'<button class="linkbtn" id="lastFP">Usar las mismas parejas de la fecha anterior</button>':'')+
+      '<details class="qadd"><summary>Jugador que no está en la lista</summary><div class="qgrid"><input class="field" id="qName2" placeholder="Nombre y apellido del jugador nuevo"><button class="btn" id="qAdd2">Agregar jugador</button></div></details>';
   }else{
     const act=state.players.filter(p=>p.active!==false||attend.has(p.id));
     h+=stepH(2,'Jugadores que juegan')+
@@ -762,7 +796,7 @@ function viewHoy(){
   h+='<div class="status '+cls+'">'+st+'</div>';
   if(A.opts.length>1)h+='<div class="row"><span class="muted">Canchas:</span>'+A.opts.map(c=>'<button class="btn'+(c===A.courts?' primary':'')+'" data-courts="'+c+'">'+c+' canchas</button>').join('')+'</div>';
   if(A.ok){
-    const f={id:'draft',date:todayDate,pairs:A.pairs,courts:A.courts,results:{}};
+    const f={id:'draft',date:todayDate,pairs:A.pairs,courts:A.courts,results:{},rot:true};
     h+=stepH(3,'Parejas y partidos');
     if(!fija){const counts=pairCounts(s.fechas.filter(x=>x.id!==editId));const reps=A.pairs.filter(p=>counts[pairKey(p[0],p[1])]).length;
       h+='<p class="muted" style="margin:0">'+(reps?reps+' pareja'+(reps>1?'s':'')+' repetida'+(reps>1?'s':'')+'. ':'Todas las parejas son nuevas. ')+'Para cambiar a alguien, toca un nombre y después el otro.</p>'+pairsHTML(f,true,counts)+'<button class="linkbtn" id="otra">Hacer otro sorteo</button>';}
@@ -779,19 +813,20 @@ function viewHoy(){
 function loadEdit(id){
   const s=SR(); const u=upcoming().find(x=>x.id===id); if(!u)return;
   editId=id; todayDate=u.date; confirmDel=null; selSwap=null;
-  if(isFija()){s.teams=s.teams||[];teamSel=new Set();
+  if(isFija()){fpairs=u.f?u.f.pairs.map(p=>p.slice()):[];if(u.f)courtsSel=u.f.courts;}
+  if(false){s.teams=s.teams||[];teamSel=new Set();
     const pairs=u.f?u.f.pairs:[];
     pairs.forEach(p=>{let t=s.teams.find(t=>pairKey(t.p[0],t.p[1])===pairKey(p[0],p[1]));if(!t){t={id:'t'+Math.random().toString(36).slice(2,9),p:p.slice()};s.teams.push(t);}teamSel.add(t.id);});
     if(!u.f){const pl=u.next.players;s.teams.forEach(t=>{if(pl.includes(t.p[0])&&pl.includes(t.p[1]))teamSel.add(t.id);});}
     if(u.f)courtsSel=u.f.courts;
-  }else{attend=new Set(u.f?[].concat(...u.f.pairs):u.next.players);
+  }else if(!isFija()){attend=new Set(u.f?[].concat(...u.f.pairs):u.next.players);
     if(u.f){draft={pairs:u.f.pairs.map(p=>p.slice()),courts:u.f.courts,key:draftKey([].concat(...u.f.pairs))};courtsSel=u.f.courts;}else draft=null;}
 }
-function resetArmar(){editId=null;attend=new Set();teamSel=new Set();draft=null;courtsSel=null;selSwap=null;todayDate=isoToday();}
+function resetArmar(){fpairs=[];editId=null;attend=new Set();teamSel=new Set();draft=null;courtsSel=null;selSwap=null;todayDate=isoToday();}
 function guardarFecha(){
   const s=SR(), A=armarState(), date=todayDate||isoToday();
   if(editId==='next')delete s.next; else if(editId)s.fechas=s.fechas.filter(f=>f.id!==editId);
-  if(A.ok){s.fechas.push({id:editId&&editId!=='next'?editId:'f'+Date.now(),date,courts:A.courts,pairs:A.pairs.map(p=>p.slice()),results:{}});if(s.next&&s.next.date===date)delete s.next;}
+  if(A.ok){s.fechas.push({id:editId&&editId!=='next'?editId:'f'+Date.now(),date,courts:A.courts,pairs:A.pairs.map(p=>p.slice()),results:{},rot:true});if(s.next&&s.next.date===date)delete s.next;}
   else s.next={date,players:A.players};
   const was=editId; resetArmar(); save(was?'Fecha actualizada':'Fecha guardada');
 }
@@ -875,10 +910,10 @@ function viewCruces(){
   return h+'</div>';
 }
 function viewJugadores(){
-  return '<div class="card"><h2>Jugadores</h2>'+state.players.map(p=>
+  return '<div class="card"><h2>Jugadores</h2>'+state.players.filter(p=>!p.deleted).map(p=>
     '<div class="prow"><input class="field" id="n-'+p.id+'" data-name="'+p.id+'" value="'+esc(p.name)+'" aria-label="Nombre y apellido">'+
-    '<label class="toggle"><input type="checkbox" id="v-'+p.id+'" data-active="'+p.id+'"'+(p.active!==false?' checked':'')+'>Activo</label></div>').join('')+
-    '<p class="muted" style="margin:0">Desmarca "Activo" para sacar a alguien de la lista sin perder su historial.</p></div>'+
+    (confirmDel==='pl'+p.id?'<span class="row" style="margin:0;flex-wrap:nowrap"><button class="btn danger" data-delplok="'+p.id+'">Borrar</button><button class="btn" data-delno="1">No</button></span>':'<button class="pdel" data-delpl="'+p.id+'" aria-label="Borrar a '+esc(p.name)+'">✕</button>')+'</div>').join('')+
+    '<p class="muted" style="margin:0">Toca el nombre para corregirlo. La ✕ lo saca de la lista; si ya jugó, sus resultados y puntos quedan guardados.</p></div>'+
     '<div class="card"><h2>Agregar jugador</h2><div class="row"><input class="field" id="newName" placeholder="Nombre y apellido"><button class="btn primary" id="addP">Agregar</button></div></div>';
 }
 function addSerie(){
@@ -951,7 +986,7 @@ function shareText(){
   return 'Revisa acá el ranking del '+s.name+': '+u+'-ranking';
 }
 function render(){
-  if(!isAdmin&&!['ranking','fechas','proxima'].includes(tab))tab='ranking';
+  if(!isAdmin&&!['ranking','fechas','proxima'].includes(tab)){if(storageMode==='cargando'){document.getElementById('root').innerHTML='<div class="wrap"><p class="muted" style="padding:48px 0;text-align:center">Cargando…</p></div>';return;}tab='ranking';}
   const pv=realAdmin?(isAdmin?'<button class="pvbtn" data-pv="1">Ver como lo ven ellos</button>':'<div class="pvbar"><span>Estás viendo la página como tus amigos</span><button class="pvbtn" data-pv="0">Volver a organizador</button></div>'):'';
   const modeChip=!isAdmin?'':storageMode==='pagina'?'<span class="chip ok">Modo organizador</span>':storageMode==='local'?'<span class="chip warn">Solo en este navegador</span>':'<span class="chip">Conectando…</span>';
   let title,sub,nav='',body;
@@ -966,7 +1001,7 @@ function render(){
     const fs=playedFechas(), last=fs[0];
     sub=fs.length+' americano'+(fs.length===1?'':'s')+' jugado'+(fs.length===1?'':'s')+' · '+(last?'Último: '+fmtDate(last.date)+(dayWinner(last)!==null?' · ganaron '+pn(last,dayWinner(last)):''):'Pronto el primer americano');
     const nx=nextInfo();
-    const nxBtn='<button class="nxbar'+(tab==='proxima'?' on':'')+'" data-tab="proxima"><span><small>Próxima fecha</small><b>'+(nx?fmtDate(nx.date):'Por definir')+'</b></span><span class="nxr">'+(nx?(nx.fecha?'Ver parejas y partidos':nx.players.length?nx.players.length+' inscritos':'Inscripciones abiertas'):'')+' ›</span></button>';
+    const nxBtn='<button class="nxbar'+(tab==='proxima'||(nx&&nx.fecha&&tab==='fechas'&&curFecha===nx.fecha.id)?' on':'')+'" '+(isAdmin&&nx?(nx.fecha?'data-gofecha="'+nx.fecha.id+'"':'data-editf="next"'):'data-tab="proxima"')+'><span><small>Próxima fecha</small><b>'+(nx?fmtDate(nx.date):'Por definir')+'</b></span><span class="nxr">'+(nx?(nx.fecha?'Ver parejas y partidos':nx.players.length?nx.players.length+' inscritos':'Inscripciones abiertas'):'')+' ›</span></button>';
     nav='<button class="back" data-home="1">‹ Todos los rankings</button>'+nxBtn+'<nav role="tablist" style="grid-template-columns:repeat('+tabs.length+',1fr);--tabbg:'+themeOf(cur)+'">'+tabs.map(t=>'<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>').join('')+'</nav>';
     if(s.mode==='escalerilla'){nav='<button class="back" data-home="1">‹ Todos los rankings</button>';body='<div class="card"><h2>Escalerilla Mujeres</h2><p class="muted" style="margin:0">Próximamente: aquí van a estar las bases, los desafíos y la posición de cada jugador.</p></div>';}
     else body=tab==='ranking'?viewRanking():tab==='proxima'?viewProxima():tab==='hoy'?viewHoy():tab==='fechas'?viewFechas():tab==='amistosos'?viewAmistosos():tab==='cruces'?viewCruces():viewJugadores();
@@ -980,7 +1015,7 @@ document.addEventListener('click',e=>{
   if(d.pl){openPl=openPl===d.pl?null:d.pl;render();return;}
   if(d.tab){tab=d.tab;curFecha=null;copyText=null;confirmDel=null;setHash();render();window.scrollTo(0,0);return;}
   if(d.goprox){cur=d.goprox;tab='proxima';curFecha=null;teamSel=new Set();draft=null;attend=new Set();setHash();render();window.scrollTo(0,0);return;}
-  if(d.serie){cur=d.serie;tab='ranking';curFecha=null;teamSel=new Set();draft=null;attend=new Set();copyText=null;confirmDel=null;setHash();render();window.scrollTo(0,0);return;}
+  if(d.serie){cur=d.serie;tab='ranking';curFecha=null;teamSel=new Set();draft=null;attend=new Set();courtsSel=null;copyText=null;confirmDel=null;setHash();render();window.scrollTo(0,0);return;}
   if(d.gofecha){tab='fechas';curFecha=d.gofecha;setHash();render();window.scrollTo(0,0);return;}
   if(d.fecha!==undefined){curFecha=d.fecha||null;confirmDel=null;copyText=null;setHash();render();window.scrollTo(0,0);return;}
   if(d.bases!==undefined){showBases=d.bases==='0'?false:(d.bases==='1'?(cur||'s1'):d.bases);setHashB();render();window.scrollTo(0,0);return;}
@@ -993,7 +1028,8 @@ document.addEventListener('click',e=>{
   if(d.del){confirmDel=d.del;render();return;}
   if(d.delam){confirmDel=d.delam;render();return;}
   if(d.delamok){const s=SR();s.amistosos=(s.amistosos||[]).filter(a=>a.id!==d.delamok);confirmDel=null;save('Amistoso borrado');return;}
-  if(d.delteam){const s=SR();s.teams=(s.teams||[]).filter(t=>t.id!==d.delteam);teamSel.delete(d.delteam);save('Pareja borrada');return;}
+  if(d.editteam){teamEdit=teamEdit===d.editteam?null:d.editteam;confirmDel=null;render();const x=document.getElementById('eA');if(x)x.scrollIntoView({block:'center',behavior:'smooth'});return;}
+  if(d.delteam){const s=SR();s.teams=(s.teams||[]).filter(t=>t.id!==d.delteam);teamSel.delete(d.delteam);if(teamEdit===d.delteam)teamEdit=null;confirmDel=null;save('Pareja borrada');return;}
   if(d.delnext){delete SR().next;confirmDel=null;save('Próxima fecha borrada');return;}
   if(d.editf){loadEdit(d.editf);tab='hoy';setHash();render();window.scrollTo(0,0);return;}
   if(d.delup){const s=SR();if(d.delup==='next')delete s.next;else s.fechas=s.fechas.filter(f=>f.id!==d.delup);if(editId===d.delup)resetArmar();confirmDel=null;save('Fecha borrada');return;}
@@ -1002,7 +1038,9 @@ document.addEventListener('click',e=>{
   switch(el.id){
     case 'otra':draft=null;selSwap=null;render();break;
     case 'cancelEdit':resetArmar();render();window.scrollTo(0,0);break;
-    case 'addTeam':addTeam();break;
+    case 'addTeam':addTeamX();break;
+    case 'saveTeamEd':saveTeamEd();break;
+    case 'cancelTeamEd':teamEdit=null;confirmDel=null;render();break;
     case 'delAll':confirmDel='allteams';render();break;
     case 'delAllOk':{SR().teams=[];teamSel=new Set();draft=null;confirmDel=null;save('Parejas borradas');break;}
     case 'qAdd2':{const nmv=document.getElementById('qName2').value.trim();if(!nmv){toast('Escribe el nombre');break;}state.players.push({id:'p'+Date.now(),name:nmv,guest:false,active:true});save(nmv+' agregado');break;}
