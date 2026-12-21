@@ -11,7 +11,11 @@ s=tpl[:m.start(1)]+js+tpl[m.end(1):]
 def R(a,b):
     global s; assert a in s,a[:60]; s=s.replace(a,b,1)
 R("let isAdmin=!(window.claude&&window.claude.use), realAdmin=false;","let isAdmin=false, realAdmin=false;")
-R("realAdmin=isAdmin;","isAdmin=false;realAdmin=false;")
+R("realAdmin=isAdmin;","isAdmin=false;realAdmin=false;await ghInit();")
+R("if(artifactApi){storageMode='pagina';}","if(GH.tok){storageMode='github';}else if(artifactApi){storageMode='pagina';}")
+R("  if(artifactApi){\n    try{await artifactApi.publish(buildDoc())","  if(GH.tok){await ghSave(msg);render();return;}\n  if(artifactApi){\n    try{await artifactApi.publish(buildDoc())")
+R("storageMode==='pagina'?'<span class=\"chip ok\">Modo organizador</span>'","(storageMode==='pagina'||storageMode==='github')?'<span class=\"chip ok\">Modo organizador</span>'")
+R("// ---------- Parejas del día ----------",open(os.path.join(D,'gh_admin.js')).read()+"\n// ---------- Parejas del día ----------")
 R("const PAGE_URL='https://claude.ai/artifact/6NDSNK1KhPGcbTnoj3XBfS';","const PAGE_URL='https://padelrocas.github.io/';")
 # no localStorage override
 s=s.replace("try{const l=JSON.parse(localStorage.getItem('americanos4ta')||'null');if(l&&(l.savedAt||0)>(state.savedAt||0))state=migrate(l);}catch(e){}","",1)

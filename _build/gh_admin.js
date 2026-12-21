@@ -1,0 +1,68 @@
+// ===== Modo organizador en el sitio (guarda en GitHub) =====
+// Activar: abrir /americano/#organizador y pegar la clave (token de GitHub, solo con permiso a este repositorio).
+// La clave queda SOLO en este navegador (localStorage). Salir: /americano/#salir
+const GH={repo:'padelrocas/padelrocas.github.io',br:'main',tok:null,api:'https://api.github.com/repos/padelrocas/padelrocas.github.io'};
+async function ghF(path,opt){opt=opt||{};const r=await fetch(GH.api+path,{method:opt.method||'GET',cache:'no-store',headers:Object.assign({'Authorization':'Bearer '+GH.tok,'Accept':opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{}),body:opt.body?JSON.stringify(opt.body):undefined});
+  if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('GitHub '+r.status+' '+t.slice(0,120));e.status=r.status;throw e;}return opt.raw?r.text():r.json();}
+async function ghInit(){
+  const h=location.hash||'';
+  if(h==='#salir'){try{localStorage.removeItem('padelrocas_gh');}catch(_){}try{history.replaceState(null,'',location.pathname);}catch(_){}toast('Saliste del modo organizador');}
+  try{GH.tok=localStorage.getItem('padelrocas_gh')||null;}catch(_){}
+  if(!GH.tok&&h==='#organizador'){const t=(window.prompt('Pega tu clave de organizador (token de GitHub):')||'').trim();if(t)GH.tok=t;}
+  if(h==='#organizador'){try{history.replaceState(null,'',location.pathname);}catch(_){}}
+  if(!GH.tok)return;
+  try{const st=JSON.parse(await ghF('/contents/_build/state.json?ref='+GH.br,{raw:true}));
+    try{localStorage.setItem('padelrocas_gh',GH.tok);}catch(_){}
+    if((st.savedAt||0)>=(state.savedAt||0))state=migrate(st);
+    isAdmin=true;realAdmin=true;
+  }catch(e){GH.tok=null;try{localStorage.removeItem('padelrocas_gh');}catch(_){}alert('No pude entrar al modo organizador: la clave no sirve o venció. ('+(e.status||e.message)+')');}
+}
+function detX(id){const intl=isIntl(),cfgAll=defPts();const ev=[];const nmx=x=>P(x).name;
+  SR().fechas.filter(played).forEach(f=>{const i=f.pairs.findIndex(p=>p.includes(id));const L=[];let sub;
+    const extras=()=>{if(!intl)return;if((f.asado||[]).includes(id))L.push(['Se quedó al asado',10]);if((f.parrilla||[]).includes(id))L.push(['Parrillero',5]);if((f.compra||[]).includes(id))L.push(['Fue a comprar',5]);};
+    if(i<0){extras();if(!L.length)return;sub='No jugó';}
+    else{const rk=ranking(f),pos=rk.findIndex(r=>r.i===i),r=rk[pos];const w=dayWinner(f);const k=f.pairs.length,cfg=cfgAll[fechaType(f)]||{};
+      const lp=w===null?0:(intl?placePts(f,pos):k-pos);L.push([(pos+1)+'° lugar del día',lp]);
+      if(!intl){const wv=+cfg.win||0;L.push([r.pg+' partido'+(r.pg===1?'':'s')+' ganado'+(r.pg===1?'':'s')+' × '+wv,r.pg*wv]);}
+      extras();sub='con '+nmx(f.pairs[i].find(x=>x!==id));}
+    ev.push({d:f.date,s:sub,L});});
+  if(intl)(SR().amistosos||[]).filter(a=>a.players.includes(id)).forEach(a=>{const sub='Amistoso'+(a.pairs?' con '+nmx(a.pairs.find(p=>p.includes(id)).find(x=>x!==id)):'');ev.push({d:a.date,s:sub,L:[['Partido amistoso',10]]});});
+  return ev.sort((x,y)=>x.d<y.d?-1:1);}
+function webData(st){const old=cur;const N=id=>P(id).name;const res=[];
+  for(const s of st.series){cur=s.id;
+    const pr=playerRanking().filter(r=>r.fechas>0||r.amis>0);
+    const fechas=s.fechas.slice().sort((a,b)=>a.date<b.date?1:-1).map(f=>{
+      const ok=played(f);const rk=ok?ranking(f):[];
+      const rounds=fixtureFor(f).map((r,ri)=>r.matches.map((m,mi)=>{const sc=(f.results||{})[ri+'-'+mi]||null;return [m[0],m[1],sc&&sc[0]!==''&&sc[0]!=null?[+sc[0],+sc[1]]:null];}));
+      return {id:f.id,date:f.date,courts:f.courts||courtsFor(f.pairs.length*2),played:ok,pairs:f.pairs.map(p=>p.map(N)),
+        table:rk.map(r=>({i:r.i,pj:r.pj,pg:r.pg,gf:r.gf,gc:r.gc})),winner:ok&&rk.length?rk[0].i:null,rounds,asado:(f.asado||[]).map(N)};});
+    const today=isoToday();let next=null;const up=fechas.filter(f=>!f.played&&f.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
+    if(up)next={date:up.date,fecha:up.id};else if(s.next&&s.next.date>=today)next={date:s.next.date,players:(s.next.players||[]).map(N)};
+    res.push({id:s.id,name:s.name,mode:s.mode||'',intl:s.scoring==='intl',
+      ranking:pr.map(r=>({n:N(r.id),pts:r.pts,f:r.fechas,pj:r.pj,pg:r.pg,dg:r.gf-r.gc,first:r.first,asado:r.asado||0,det:detX(r.id)})),fechas,next});}
+  cur=old;return {updated:isoToday(),savedAt:st.savedAt,series:res};}
+let ghBusy=false;
+async function ghSave(msg){
+  if(ghBusy){toast('Guardando… espera un segundo');return;}ghBusy=true;
+  const st=JSON.parse(JSON.stringify(state));delete st.ui;for(const p of st.players){if(!p.deleted)p.active=true;}
+  const sj=JSON.stringify(st).replace(/<\//g,'<\\/');
+  const wd=JSON.stringify(webData(state)).replace(/</g,'\\u003c');
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const ref=await ghF('/git/ref/heads/'+GH.br);const base=ref.object.sha;const com=await ghF('/git/commits/'+base);
+      let am=await ghF('/contents/americano/index.html?ref='+base,{raw:true});
+      let web=await ghF('/contents/index.html?ref='+base,{raw:true});
+      am=am.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+sj+b);
+      web=web.replace(/(<script id="am-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+wd+b);
+      const tree=await ghF('/git/trees',{method:'POST',body:{base_tree:com.tree.sha,tree:[
+        {path:'_build/state.json',mode:'100644',type:'blob',content:JSON.stringify(st,null,1)+'\n'},
+        {path:'americano/index.html',mode:'100644',type:'blob',content:am},
+        {path:'index.html',mode:'100644',type:'blob',content:web}]}});
+      const c=await ghF('/git/commits',{method:'POST',body:{message:'Americanos: '+(msg||'cambios')+' (desde la app)',tree:tree.sha,parents:[base]}});
+      await ghF('/git/refs/heads/'+GH.br,{method:'PATCH',body:{sha:c.sha}});
+      ghBusy=false;toast((msg||'Guardado')+' · en la web en 1-2 min');return;
+    }catch(e){if(attempt===0&&(e.status===409||e.status===422))continue;ghBusy=false;
+      try{localStorage.setItem('americanos4ta',JSON.stringify(state));}catch(_){}
+      toast('No se pudo guardar en la web ('+(e.status||'sin conexión')+'). Quedó en este celular; vuelve a guardar.');return;}
+  }
+}
