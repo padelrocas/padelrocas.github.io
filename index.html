@@ -230,7 +230,7 @@ button.rr[aria-expanded=true]{background:#eef3e6}
 
 /* vive el club */
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
-@media(min-width:860px){.acts{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.act.big{grid-column:1/-1;aspect-ratio:3/1}}
+
 .act{position:relative;display:block;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--g);color:#fff;text-align:left;cursor:pointer;font:inherit}
 .act.big{grid-column:1/-1;aspect-ratio:16/10}
 .act img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
@@ -242,6 +242,10 @@ button.rr[aria-expanded=true]{background:#eef3e6}
 .act small{font-size:13px;font-weight:500;color:rgba(255,255,255,.85);line-height:1.3}
 .act.big small{font-size:15px;color:var(--lime);font-weight:600}
 .act:focus-visible{outline:3px solid var(--cg);outline-offset:3px}
+.mzl{position:absolute;top:12px;left:12px;z-index:2;width:58px;height:58px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 18px rgba(0,0,0,.35)}.mzl img{position:static!important;width:100%;height:100%;object-fit:cover;transform:none!important}.dh{position:relative}.dh .mzl{top:16px;left:20px;width:80px;height:80px}
+.mzl.mw{background:#fff;width:40px;height:40px;top:10px;left:10px}.mzl.mw img{object-fit:contain;padding:4px;box-sizing:border-box}.dh .mzl.mw{width:80px;height:80px;top:16px;left:20px}
+.aml{list-style:none;padding:0;margin:16px 0 4px;display:grid;gap:10px}.aml li{position:relative;padding-left:26px;font-size:15px;line-height:1.4}.aml li:before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 4px var(--g)}
+@media(min-width:860px){.acts{gap:14px}.act{aspect-ratio:2/1}.act.big{aspect-ratio:3/1}.act.big img{object-position:center 25%}}
 .dlg{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink);overflow-y:auto}
 @media(min-width:760px){.dlg{margin:auto;width:min(640px,92vw);height:auto;max-height:90vh;border-radius:22px}}
 .dlg::backdrop{background:rgba(11,36,25,.7)}
@@ -455,25 +459,20 @@ footer img{height:30px;width:auto}
     <h2 class="ti">Vive el club</h2>
     <p class="st">Más actividades para jugar, competir y aprender</p>
     <div class="acts">
-      <button class="act" data-d="d-es"><img src="img/ig/2.webp" alt=""><span><b>Escalerilla</b><small>Desafía y sube en la tabla</small></span></button>
-      <button class="act" data-d="d-ca"><img src="img/ig/3.webp" alt=""><span><b>Campeonato</b><small>Torneos del club</small></span></button>
-      <button class="act" data-d="d-tm"><img src="img/hero.jpg" alt=""><span><b>Talleres municipales</b><small>Con la Municipalidad</small></span></button>
+      <button class="act big" data-d="d-am"><img src="img/am/s2-2026-12-17-1.webp" alt=""><i class="mzl"><img src="img/masabrosa-negro.webp" alt="Masabrosa"></i><span><b>Americanos Masabrosa</b><small>Miércoles, viernes y domingo</small></span></button>
+      <button class="act" data-d="d-tm"><img src="img/hero.jpg" alt=""><i class="mzl mw"><img src="img/muni.webp" alt="Municipalidad de Santo Domingo"></i><span><b>Talleres gratuitos</b><small>Con la Municipalidad</small></span></button>
       <button class="act" data-d="d-tv"><img src="img/ig/1.webp" alt=""><span><b>Talleres de verano</b><small>Inscríbete por WhatsApp</small></span></button>
     </div>
   </div>
 </section>
 
-<dialog class="dlg" id="d-es" aria-label="Escalerilla"><button class="x" aria-label="Cerrar">×</button>
-  <div class="dh" style="background-image:url(img/ig/2.webp)"><h2>Escalerilla</h2></div>
-  <div class="db"><p class="dl">Desafía a otros jugadores y sube en la tabla.</p><p class="mt">Escríbenos para más info.</p><a class="btn" href="https://wa.me/56942905778?text=Hola!%20Quiero%20participar%20en%20la%20escalerilla" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Quiero participar</a><a class="btn o" href="/americano/" target="_blank" rel="noopener">Ver escalerilla ›</a></div>
+<dialog class="dlg" id="d-am" aria-label="Americanos Masabrosa"><button class="x" aria-label="Cerrar">×</button>
+  <div class="dh" style="background-image:url(img/am/s2-2026-12-17-1.webp)"><i class="mzl"><img src="img/masabrosa-negro.webp" alt="Masabrosa"></i><h2>Americanos Masabrosa</h2></div>
+  <div class="db"><p class="dl">Hacemos americanos todas las semanas. Son muy entretenidos: juegas varios partidos, conoces gente y la pasas bien.</p><ul class="aml"><li><b>Miércoles, viernes y domingo</b></li><li><b>Por categoría</b>: juegas con gente de tu nivel</li><li><b>Premios y medallas</b> para los ganadores</li><li><b>Buen ambiente</b> y la cafetería Masabrosa al lado de la cancha</li></ul><p class="mt">Pregúntale a Juan Pablo por el precio, tu categoría y la próxima fecha.</p><a class="btn" href="https://wa.me/56997339345?text=Hola%20Juan%20Pablo!%20Quiero%20jugar%20los%20americanos%20Masabrosa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escríbele a Juan Pablo</a></div>
 </dialog>
-<dialog class="dlg" id="d-ca" aria-label="Campeonato"><button class="x" aria-label="Cerrar">×</button>
-  <div class="dh" style="background-image:url(img/ig/3.webp)"><h2>Campeonato</h2></div>
-  <div class="db"><p class="dl">Torneos del club.</p><p class="mt">Escríbenos para más info.</p><a class="btn" href="https://wa.me/56942905778?text=Hola!%20Quiero%20saber%20del%20campeonato" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Quiero inscribirme</a></div>
-</dialog>
-<dialog class="dlg" id="d-tm" aria-label="Talleres municipales"><button class="x" aria-label="Cerrar">×</button>
-  <div class="dh" style="background-image:url(img/hero.jpg)"><h2>Talleres municipales</h2></div>
-  <div class="db"><p class="dl">Taller en conjunto con la Municipalidad de Santo Domingo.</p><p class="mt">Escríbenos para más info.</p><a class="btn" href="https://wa.me/56942905778?text=Hola!%20Quiero%20saber%20del%20taller%20municipal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Quiero inscribirme</a><a class="btn o" href="https://www.instagram.com/reel/DFXxJnIJioq/" target="_blank" rel="noopener">Ver video del taller ›</a></div>
+<dialog class="dlg" id="d-tm" aria-label="Talleres gratuitos"><button class="x" aria-label="Cerrar">×</button>
+  <div class="dh" style="background-image:url(img/hero.jpg)"><i class="mzl mw"><img src="img/muni.webp" alt="Municipalidad de Santo Domingo"></i><h2>Talleres gratuitos</h2></div>
+  <div class="db"><p class="dl">Talleres de pádel gratuitos junto a la Municipalidad de Santo Domingo.</p><ul class="aml"><li><b>Martes y jueves</b></li><li><b>Adultos</b>: 10:00 a 11:30</li><li><b>Niños (7 a 13 años)</b>: 16:30 a 18:00</li><li><b>Requisito</b>: vivir en la comuna de Santo Domingo</li><li><b>Cupos limitados</b></li><li><b>Profe</b>: Andrés Reyes</li></ul><p class="mt">Inscripciones al correo <a href="mailto:deportes@santodomingo.cl" style="color:var(--g);font-weight:700">deportes@santodomingo.cl</a> o escribiéndole a Andrés.</p><a class="btn" href="https://wa.me/56940363302?text=Hola%20Andr%C3%A9s!%20Quiero%20inscribirme%20en%20los%20talleres%20gratuitos%20de%20la%20Municipalidad" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escríbele a Andrés</a><a class="btn" style="margin-top:10px;background:#fff;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)" href="mailto:deportes@santodomingo.cl?subject=Inscripci%C3%B3n%20talleres%20de%20p%C3%A1del">Escribir a la Municipalidad</a></div>
 </dialog>
 <dialog class="dlg" id="d-tv" aria-label="Talleres de verano"><button class="x" aria-label="Cerrar">×</button>
   <div class="dh" style="background-image:url(img/ig/1.webp)"><h2>Talleres de verano</h2></div>
