@@ -364,7 +364,16 @@ footer img{height:30px;width:auto}
 .ftm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;font-size:14px;color:var(--ink)}
 .ftm b{font:800 20px/1 "Barlow Condensed",sans-serif;min-width:18px;text-align:right;color:var(--mut)}
 .ftm.w{font-weight:700;color:var(--cg)}.ftm.w b{color:var(--cg)}
-.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.srh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#valores.card{padding:24px 22px 18px}
+#valores .ti{font-size:clamp(28px,7vw,40px)}
+#valores .st{font-size:13px;margin-top:4px}
+#valores .vt{margin-top:14px}
+#valores .vr{padding:11px 0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+#valores .vr span{font-size:14px;white-space:nowrap}
+#valores .vr b{font-size:clamp(20px,5.4vw,26px)}
+#valores .vh{padding:8px 0 6px}#valores .vh span{font-size:11.5px;letter-spacing:.02em}
+@media(min-width:760px){#valores.card{padding:36px 56px 28px}}
 </style>
 </head>
 <body>
@@ -379,7 +388,7 @@ footer img{height:30px;width:auto}
 <section class="hero" id="inicio">
   <div class="bg" aria-hidden="true"><video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero.jpg" src="img/hero.mp4"></video></div>
   <div class="t">
-    <h1 class="vh">Club Padel Rocas, Santo Domingo</h1>
+    <h1 class="srh">Club Padel Rocas, Santo Domingo</h1>
     <div class="happ" id="app">
       <p class="hdl">Descarga la app del club</p>
       <div class="bdg">
@@ -400,7 +409,7 @@ footer img{height:30px;width:auto}
     <h2 class="ti">Valores</h2>
     <p class="st">Por hora de cancha</p>
     <div class="vt" role="table" aria-label="Valores por hora de cancha">
-      <div class="vr vh" role="row"><span role="columnheader"></span><span role="columnheader">8 a 18 h</span><span role="columnheader">18 a 23 h</span></div>
+      <div class="vr vh" role="row"><span role="columnheader"></span><span role="columnheader">Hasta 18 h</span><span role="columnheader">18 a 23 h</span></div>
       <div class="vr" role="row"><span role="rowheader">Marzo a dic.</span><b role="cell">$8.000</b><b role="cell">$16.000</b></div>
       <div class="vr" role="row"><span role="rowheader">Verano y feriados</span><b role="cell">$12.000</b><b role="cell">$20.000</b></div>
     </div>
