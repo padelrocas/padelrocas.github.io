@@ -589,10 +589,10 @@ function webData(st){const old=cur;const N=id=>P(id).name;const res=[];
   for(const s of st.series){cur=s.id;
     const pr=playerRanking().filter(r=>r.fechas>0||r.amis>0);
     const fechas=s.fechas.slice().sort((a,b)=>a.date<b.date?1:-1).map(f=>{
-      const ok=played(f);const rk=ok?ranking(f):[];
+      const ok=played(f);const anyR=Object.values(f.results||{}).some(sc=>sc&&sc[0]!==''&&sc[0]!=null);const rk=anyR?ranking(f):[];const dw=dayWinner(f),intl=isIntl(),cfg=(defPts()[fechaType(f)]||{}),wv=+cfg.win||0,kk=f.pairs.length;
       const rounds=fixtureFor(f).map((r,ri)=>r.matches.map((m,mi)=>{const sc=(f.results||{})[ri+'-'+mi]||null;return [m[0],m[1],sc&&sc[0]!==''&&sc[0]!=null?[+sc[0],+sc[1]]:null];}));
       return {id:f.id,date:f.date,courts:f.courts||courtsFor(f.pairs.length*2),played:ok,pairs:f.pairs.map(p=>p.map(N)),
-        table:rk.map(r=>({i:r.i,pj:r.pj,pg:r.pg,gf:r.gf,gc:r.gc})),winner:ok&&rk.length?rk[0].i:null,rounds,asado:(f.asado||[]).map(N)};});
+        table:rk.map((r,pos)=>({i:r.i,pj:r.pj,pg:r.pg,gf:r.gf,gc:r.gc,pts:(dw===null?0:(intl?placePts(f,pos):kk-pos))+(intl?0:r.pg*wv)})),complete:ok,winner:ok&&rk.length?rk[0].i:null,rounds,asado:(f.asado||[]).map(N)};});
     const today=isoToday();let next=null;const up=fechas.filter(f=>!f.played&&f.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
     if(up)next={date:up.date,fecha:up.id};else if(s.next&&s.next.date>=today)next={date:s.next.date,players:(s.next.players||[]).map(N)};
     res.push({id:s.id,name:s.name,mode:s.mode||'',intl:s.scoring==='intl',
