@@ -591,7 +591,6 @@ footer img{height:30px;width:auto}
     h+='<div class="nxb"><p class="eb2">Próxima fecha</p><p class="nd">'+(nx?fd(nx.date,1):'Por definir')+'</p>'+(nx&&nx.players&&nx.players.length?'<p class="mt sm">'+nx.players.length+' inscritos</p>':'')+'</div>';
     h+='<div class="tabs" role="tablist">'+[['ranking','Ranking'],['fechas','Fechas'],['fotos','Fotos']].map(t=>'<button role="tab" aria-selected="'+(curT===t[0])+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
     h+=curT==='ranking'?vRanking(x):curT==='fechas'?(x.fechas.length?'<div class="fls">'+x.fechas.slice().reverse().map(f=>vFecha(x,f)).join('')+'</div>':'<p class="mt">Todavía no hay fechas.</p>'):vFotos(x);
-    h+='<a class="btn o" href="'+RK+'#'+x.id+'-ranking" target="_blank" rel="noopener">Ver en la página de rankings ›</a>';
     amv.innerHTML=h+'</div>';}
   function openAm(id,t){curS=id;curT=t||'ranking';renderAm();if(!dlg.open){dlg.showModal();document.body.classList.add('lock');}dlg.scrollTop=0;try{history.replaceState(null,'','#am-'+id);}catch(_){}}
   document.getElementById('amc').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)openAm(b.dataset.s,b.dataset.go);});
