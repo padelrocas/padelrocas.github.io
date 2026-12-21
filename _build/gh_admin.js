@@ -4,18 +4,48 @@
 const GH={repo:'padelrocas/padelrocas.github.io',br:'main',tok:null,api:'https://api.github.com/repos/padelrocas/padelrocas.github.io'};
 async function ghF(path,opt){opt=opt||{};const r=await fetch(GH.api+path,{method:opt.method||'GET',cache:'no-store',headers:Object.assign({'Authorization':'Bearer '+GH.tok,'Accept':opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},opt.body?{'Content-Type':'application/json'}:{}),body:opt.body?JSON.stringify(opt.body):undefined});
   if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error('GitHub '+r.status+' '+t.slice(0,120));e.status=r.status;throw e;}return opt.raw?r.text():r.json();}
+// Formulario (no prompt) para que el llavero de Apple / Chrome ofrezca guardar la clave y la rellene solo.
+function ghAsk(msg){return new Promise(done=>{
+  const d=document.createElement('dialog');d.id='ghDlg';
+  d.style.cssText='border:0;border-radius:16px;padding:22px;width:min(420px,92vw);background:var(--surface);color:var(--ink);font-family:var(--body)';
+  d.innerHTML='<form method="post" action="/americano/"><h2 style="margin:0 0 6px">Modo organizador</h2><p id="ghMsg" style="margin:0 0 12px;color:var(--muted)"></p>'+
+    '<input type="text" name="username" value="organizador" autocomplete="username" readonly tabindex="-1" aria-hidden="true" style="position:absolute;opacity:0;height:1px;width:1px;padding:0;border:0">'+
+    '<label for="ghKey" style="font-weight:600">Clave</label><input id="ghKey" type="password" name="password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)">'+
+    '<div style="display:flex;gap:10px"><button type="submit" class="btn primary" style="flex:1">Entrar</button><button type="button" class="btn" id="ghNo">Cancelar</button></div></form>';
+  d.querySelector('#ghMsg').textContent=msg||'Pégala una vez. Queda guardada en este equipo.';
+  let ok=false;const end=v=>{if(ok)return;ok=true;d.close();d.remove();done(v);};
+  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=d.querySelector('#ghKey').value.trim();if(v)end(v);});
+  d.querySelector('#ghNo').addEventListener('click',()=>end(null));d.addEventListener('cancel',e=>{e.preventDefault();end(null);});
+  document.body.appendChild(d);d.showModal();});}
+async function ghState(){for(let i=0;;i++){try{return JSON.parse(await ghF('/contents/_build/state.json?ref='+GH.br,{raw:true}));}
+  catch(e){if(i>=1||(e.status>=400&&e.status<500))throw e;await new Promise(r=>setTimeout(r,1200));}}}
+// Abierta como ícono en el celular no hay barra de direcciones: ahí se muestra un acceso discreto.
+function ghLink(){if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)||document.getElementById('ghGo'))return;
+  const b=document.createElement('button');b.id='ghGo';b.type='button';b.textContent='Acceso organizador';
+  b.style.cssText='display:block;margin:28px auto calc(28px + env(safe-area-inset-bottom,0px));padding:12px;border:0;background:none;color:var(--muted);font:500 14px var(--body);text-decoration:underline';
+  b.addEventListener('click',()=>{try{history.replaceState(null,'',location.pathname+'#organizador');}catch(_){}location.reload();});document.body.appendChild(b);}
 async function ghInit(){
   const h=location.hash||'';
   if(h==='#salir'){try{localStorage.removeItem('padelrocas_gh');}catch(_){}try{history.replaceState(null,'',location.pathname);}catch(_){}toast('Saliste del modo organizador');}
   try{GH.tok=localStorage.getItem('padelrocas_gh')||null;}catch(_){}
-  if(!GH.tok&&h==='#organizador'){const t=(window.prompt('Pega tu clave de organizador (token de GitHub):')||'').trim();if(t)GH.tok=t;}
   if(h==='#organizador'){try{history.replaceState(null,'',location.pathname);}catch(_){}}
-  if(!GH.tok)return;
-  try{const st=JSON.parse(await ghF('/contents/_build/state.json?ref='+GH.br,{raw:true}));
-    try{localStorage.setItem('padelrocas_gh',GH.tok);}catch(_){}
-    if((st.savedAt||0)>=(state.savedAt||0))state=migrate(st);
-    isAdmin=true;realAdmin=true;
-  }catch(e){GH.tok=null;try{localStorage.removeItem('padelrocas_gh');}catch(_){}alert('No pude entrar al modo organizador: la clave no sirve o venció. ('+(e.status||e.message)+')');}
+  let ask=h==='#organizador',msg='';
+  for(;;){
+    let fresh=false;
+    if(!GH.tok){if(ask)GH.tok=await ghAsk(msg);if(!GH.tok){ghLink();return;}fresh=true;}
+    try{const st=await ghState();
+      try{localStorage.setItem('padelrocas_gh',GH.tok);}catch(_){}
+      try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(_){}
+      if((st.savedAt||0)>=(state.savedAt||0))state=migrate(st);
+      isAdmin=true;realAdmin=true;return;
+    }catch(e){
+      GH.tok=null;
+      // Solo se borra la clave si GitHub dice que no es válida (401). Un corte de internet no la borra.
+      if(e.status===401){try{localStorage.removeItem('padelrocas_gh');}catch(_){}ask=true;msg='Esa clave no sirve o venció. Pega una nueva.';continue;}
+      if(fresh&&(e.status===403||e.status===404)){msg='Esa clave no tiene permiso para la página del club. Revisa que sea la correcta.';continue;}
+      toast('Sin conexión con GitHub'+(e.status?' ('+e.status+')':'')+'. '+(fresh?'Prueba de nuevo.':'Tu clave sigue guardada: recarga en un rato.'));ghLink();return;
+    }
+  }
 }
 function detX(id){const intl=isIntl(),cfgAll=defPts();const ev=[];const nmx=x=>P(x).name;
   SR().fechas.filter(played).forEach(f=>{const i=f.pairs.findIndex(p=>p.includes(id));const L=[];let sub;
