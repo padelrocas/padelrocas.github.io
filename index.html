@@ -507,7 +507,7 @@ html.rv-on #americanos.vis .tp .pr.p1 .n{animation:oro 1.6s ease 1.1s both}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html.rv-on .rv,html.rv-on #americanos .tp .pr{opacity:1!important;transform:none!important}}
 @media(min-width:900px) and (max-width:1199px){.amk .pr.p1 .nm{font-size:23px}.amk .pr .nm{font-size:19px}}
 @media(max-width:859px){.acts .act{aspect-ratio:auto;min-height:200px}.acts .mzl{width:46px;height:46px;top:10px;left:10px}}
-button.btn{border:0;font-family:inherit;width:100%;cursor:pointer}
+.act.sn{cursor:default}.act.sn:active{transform:none}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="81fb9567-6158-423e-80b3-b4499edab119" data-domains="clubpadelrocas.cl"></script>
 </head>
@@ -586,7 +586,7 @@ window.AVISO={on:true,id:'cuarta-2026-12-22d',titulo:'¿Quieres jugar el america
     <h2 class="ti">Vive el club</h2>
     <p class="st">Más actividades para jugar, competir y aprender</p>
     <div class="acts">
-      <button data-umami-event="Abre Americanos Padel Rocas" class="act" data-d="d-ap"><i class="mzl"><img src="img/logo-circulo.webp" alt="Club Padel Rocas"></i><span><b>Americanos Padel Rocas</b><small>Ranking del club</small></span></button>
+      <div class="act sn"><i class="mzl"><img src="img/logo-circulo.webp" alt="Club Padel Rocas"></i><span><b>Americanos Padel Rocas</b></span></div>
       <button data-umami-event="Abre Americanos Masabrosa" class="act" data-d="d-am"><i class="mzl"><img src="img/masabrosa-negro.webp" alt="Masabrosa"></i><span><b>Americanos Masabrosa</b><small>Miércoles, viernes y domingo</small></span></button>
       <button data-umami-event="Abre Talleres gratuitos" class="act" data-d="d-tm"><i class="mzl mw"><img src="img/muni.webp" alt="Municipalidad de Santo Domingo"></i><span><b>Talleres gratuitos</b><small>Con la Municipalidad</small></span></button>
       <button data-umami-event="Abre Talleres verano" class="act" data-d="d-tv"><i class="mzl"><img src="img/logo-circulo.webp" alt="Club Padel Rocas"></i><span><b>Talleres de verano</b><small>Inscríbete por WhatsApp</small></span></button>
@@ -594,10 +594,6 @@ window.AVISO={on:true,id:'cuarta-2026-12-22d',titulo:'¿Quieres jugar el america
   </div>
 </section>
 
-<dialog class="dlg" id="d-ap" aria-label="Americanos Padel Rocas"><button class="x" aria-label="Cerrar">×</button>
-  <div class="dh np"><i class="mzl"><img src="img/logo-circulo.webp" alt="Club Padel Rocas"></i><h2>Americanos Padel Rocas</h2></div>
-  <div class="db"><p class="dl">Los americanos del club, con ranking propio. Cada fecha suma puntos.</p><ul class="aml"><li><b>Cuarta categoría</b></li><li><b>Pádel y Asado</b></li></ul><button data-umami-event="Americanos PR ver ranking Cuarta" class="btn" data-gor="s2" style="margin-top:14px">Ver ranking Cuarta categoría</button><button data-umami-event="Americanos PR ver ranking Padel y Asado" class="btn" data-gor="s1" style="margin-top:10px">Ver ranking Pádel y Asado</button><a data-umami-event="WhatsApp americanos Padel Rocas" class="btn" style="margin-top:10px;background:#fff;color:var(--g);box-shadow:inset 0 0 0 2px var(--g)" href="https://wa.me/56942905778?text=Hola!%20Quiero%20saber%20de%20los%20americanos%20Padel%20Rocas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a></div>
-</dialog>
 <dialog class="dlg" id="d-am" aria-label="Americanos Masabrosa"><button class="x" aria-label="Cerrar">×</button>
   <div class="dh np"><i class="mzl"><img src="img/masabrosa-negro.webp" alt="Masabrosa"></i><h2>Americanos Masabrosa</h2></div>
   <div class="db"><p class="dl">Hacemos americanos todas las semanas. Son muy entretenidos: juegas varios partidos, conoces gente y se arma buen ambiente.</p><ul class="aml"><li><b>Miércoles, viernes y domingo</b></li><li><b>Por categoría</b>: juegas con gente de tu nivel</li><li><b>Premios y medallas</b> para los ganadores</li><li><b>Buen ambiente</b> y la cafetería Masabrosa al lado de la cancha</li></ul><p class="mt">Pregúntale a Juan Pablo por el precio, tu categoría y la próxima fecha.</p><a data-umami-event="WhatsApp Juan Pablo americanos" class="btn" href="https://wa.me/56997339345?text=Hola%20Juan%20Pablo!%20Quiero%20jugar%20los%20americanos%20Masabrosa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Escríbele a Juan Pablo de Masabrosa</a></div>
@@ -756,8 +752,7 @@ window.AVISO={on:true,id:'cuarta-2026-12-22d',titulo:'¿Quieres jugar el america
   dlg.addEventListener('close',()=>{try{history.replaceState(null,'',location.pathname+location.search);}catch(_){}});
   {const m=location.hash.match(/^#am-(s\d)$/);if(m&&SS.some(y=>y.id===m[1]))setTimeout(()=>openAm(m[1]),0);}
   {const m=location.hash.match(/^#j-(s\d)-(.+)$/);const x=m&&SS.find(y=>y.id===m[1]);if(x&&FICHA[x.id]){const i=x.ranking.findIndex(r=>slug(r.n)===m[2]);if(i>=0)setTimeout(()=>openAm(x.id,'ranking',i),0);}}
-  document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.d);d.showModal();document.body.classList.add('lock');d.scrollTop=0;}));
-  document.querySelectorAll('[data-gor]').forEach(b=>b.addEventListener('click',()=>{b.closest('dialog').close();const t=document.querySelector('#amc [data-go="ranking"][data-s="'+b.dataset.gor+'"]');if(t)t.click();}));
+  document.querySelectorAll('.act[data-d]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.d);d.showModal();document.body.classList.add('lock');d.scrollTop=0;}));
   document.querySelectorAll('.dlg').forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('close',()=>document.body.classList.remove('lock'));d.addEventListener('click',e=>{if(e.target===d&&innerWidth>=760)d.close();});});
   {const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(u);const h=ios?'https://apps.apple.com/app/id6444912941':and?'https://play.google.com/store/apps/details?id=com.easycancha.padelrocas':null;if(h)document.querySelectorAll('.ecg').forEach(a=>a.href=h);}
   // ===== VENTANITA: el ajuste AVISO está justo después del <div id="avp"> =====
