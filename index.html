@@ -415,7 +415,7 @@ footer img{height:30px;width:auto}
 <header>
   <a class="lg" href="#inicio" aria-label="Inicio"><img src="img/logo-verde.svg" width="824" height="236" alt="Club Padel Rocas"></a>
   <nav aria-label="Secciones"><a href="#valores">Valores</a><a href="#americanos">Ranking</a><a href="#actividades">Actividades</a><a href="#clases">Clases</a><a href="#ubicacion">Ubicación</a></nav>
-  <a class="ec" href="https://www.easycancha.com/book/clubs/953/sports" target="_blank" rel="noopener" aria-label="Reserva tu cancha en Easycancha"><img src="img/easycancha.png" width="454" height="82" alt="Easycancha"></a>
+  <a class="ec ecg" href="https://www.easycancha.com/" target="_blank" rel="noopener" aria-label="Reserva tu cancha en Easycancha"><img src="img/easycancha.png" width="454" height="82" alt="Easycancha"></a>
 </header>
 
 <main>
@@ -508,7 +508,7 @@ footer img{height:30px;width:auto}
 
 <section class="sp">
   <p class="st">Nos acompañan</p>
-  <div class="logos"><a class="lt" href="https://linktr.ee/masabrosacafe" target="_blank" rel="noopener"><img src="img/masabrosa-negro.webp" width="480" height="480" alt="Masabrosa Café, ver la carta"></a><a class="lt" href="https://www.instagram.com/alarmassonis/" target="_blank" rel="noopener"><img src="img/sonis.webp" width="480" height="480" alt="Alarmas Sonis"></a><a class="lt" href="https://www.instagram.com/reel/DFXxJnIJioq/" target="_blank" rel="noopener"><img src="img/muni.webp" width="480" height="480" alt="Municipalidad de Santo Domingo, taller municipal"></a><a class="lt ecl" href="https://www.easycancha.com/book/clubs/953/sports" target="_blank" rel="noopener"><img src="img/easycancha.png" width="454" height="82" alt="Easycancha, reserva tu cancha"></a></div>
+  <div class="logos"><a class="lt" href="https://linktr.ee/masabrosacafe" target="_blank" rel="noopener"><img src="img/masabrosa-negro.webp" width="480" height="480" alt="Masabrosa Café, ver la carta"></a><a class="lt" href="https://www.instagram.com/alarmassonis/" target="_blank" rel="noopener"><img src="img/sonis.webp" width="480" height="480" alt="Alarmas Sonis"></a><a class="lt" href="https://www.instagram.com/reel/DFXxJnIJioq/" target="_blank" rel="noopener"><img src="img/muni.webp" width="480" height="480" alt="Municipalidad de Santo Domingo, taller municipal"></a><a class="lt ecl ecg" href="https://www.easycancha.com/" target="_blank" rel="noopener"><img src="img/easycancha.png" width="454" height="82" alt="Easycancha, reserva tu cancha"></a></div>
 </section>
 
 <section class="card bn spb" id="auspicios">
@@ -590,6 +590,7 @@ footer img{height:30px;width:auto}
   {const m=location.hash.match(/^#am-(s\d)$/);if(m&&SS.some(y=>y.id===m[1]))setTimeout(()=>openAm(m[1]),0);}
   document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.d);d.showModal();document.body.classList.add('lock');d.scrollTop=0;}));
   document.querySelectorAll('.dlg').forEach(d=>{d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('close',()=>document.body.classList.remove('lock'));d.addEventListener('click',e=>{if(e.target===d&&innerWidth>=760)d.close();});});
+  {const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(u);const h=ios?'https://apps.apple.com/app/id6444912941':and?'https://play.google.com/store/apps/details?id=com.easycancha.padelrocas':null;if(h)document.querySelectorAll('.ecg').forEach(a=>a.href=h);}
   const v=document.getElementById('hv');
   [v,document.getElementById('pv')].filter(Boolean).forEach(x=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){x.removeAttribute('autoplay');x.pause();}else x.play().catch(()=>{});});
   const IG=[["1","Canchas de noche, vista aérea"],["2","Partidos en la cancha central"],["3","Las tres canchas iluminadas"],["4","Logo Club Padel Rocas"],["5","Campeones 2ª fecha Americano 4ta"],["6","Ranking Americano 4ta"]];
