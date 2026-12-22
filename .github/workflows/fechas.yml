@@ -1,0 +1,30 @@
+name: Imagenes de fechas
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', '_build/state.json', '_build/gen_fechas.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fechas
+  cancel-in-progress: false
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.*
+      - run: python3 _build/gen_fechas.py
+      - name: Commit
+        run: |
+          git config user.name "padelrocas-bot"
+          git config user.email "padelrocas@users.noreply.github.com"
+          git add -A f
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -m "Imagenes de fechas (automatico)"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
