@@ -129,7 +129,7 @@
    "active": true
   }
  ],
- "savedAt": 1797973151944,
+ "savedAt": 1797976276219,
  "series": [
   {
    "id": "s1",
@@ -289,11 +289,7 @@
     }
    },
    "scoring": "intl",
-   "amistosos": [],
-   "next": {
-    "date": "2026-12-21",
-    "players": []
-   }
+   "amistosos": []
   },
   {
    "id": "s2",
