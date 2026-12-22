@@ -510,14 +510,19 @@ html.rv-on #americanos.vis .tp .pr.p1 .n{animation:oro 1.6s ease 1.1s both}
 @media(min-width:860px){.acts .act b,.acts .act.big b{font-size:clamp(28px,3vw,40px)}.acts .act small,.acts .act.big small{font-size:clamp(14px,1.25vw,17px);color:rgba(255,255,255,.85);font-weight:500;margin-top:4px}.acts .act span{padding:20px 22px}}
 @media(max-width:859px){.acts .act{aspect-ratio:auto;min-height:200px}.acts .mzl,.acts .mzl.mw{width:46px;height:46px;top:10px;left:10px}}
 .act.sn{cursor:default}.act.sn:active{transform:none}
-.amk .nxk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:auto;padding:12px 14px;border:1.5px solid rgba(215,232,58,.55);border-radius:14px;background:rgba(11,36,25,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-align:left;font:inherit;cursor:pointer;position:relative;z-index:2}
+.amk .nxk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;margin-top:auto;padding:12px 12px 12px 14px;border:1.5px solid rgba(215,232,58,.55);border-radius:14px;background:rgba(11,36,25,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-align:left;font:inherit;cursor:pointer;position:relative;z-index:2}
 .amk .nxk.off{cursor:default;border-color:rgba(255,255,255,.25)}
 .amk .nxl{font:700 10.5px/1.2 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
-.amk .nxd{font:800 clamp(24px,6.5vw,30px)/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;margin-top:2px}
+.amk .nxd{font:800 clamp(19px,5.6vw,30px)/1 "Barlow Condensed",sans-serif;max-width:100%;overflow-wrap:anywhere;text-transform:uppercase;color:#fff;margin-top:2px}
 .amk .nxk.off .nxd{color:rgba(255,255,255,.8)}
 .amk .nxv{font:700 12px/1.2 Montserrat,sans-serif;color:var(--lime);margin-top:4px}
 .amk .nxk:active{transform:scale(.97)}
 @media(min-width:900px){.amk .nxd{font-size:clamp(26px,2.4vw,34px)}}
+
+.amk .nxk{height:124px;justify-content:center}
+.amk .nxd .dd{font-size:36px}
+@media(max-width:899px){.amk .nxk{padding:10px 10px 10px 12px}.amk .nxl{letter-spacing:.03em;font-size:10px}.amk .nxd .de{display:none}.amk .nxk:not(.off) .nxd .mm{display:block;font-size:17px;letter-spacing:.02em;margin-top:2px}.amk .nxk.off .nxd{font-size:22px}}
+@media(min-width:900px){.amk .nxk{height:128px}.amk .nxd .dd{font-size:inherit}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="81fb9567-6158-423e-80b3-b4499edab119" data-domains="clubpadelrocas.cl"></script>
 </head>
@@ -699,7 +704,7 @@ window.AVISO={on:true,id:'cuarta-2026-12-22d',titulo:'¿Quieres jugar el america
   const photosOf=x=>x.fechas.flatMap(f=>(FOTOS[f.id]||[]).map(src=>({src,f})));
   const t3=(x,id)=>x.ranking.length?'<span class="tp"><span class="tph">Ranking '+e(SER[id].long)+'</span>'+x.ranking.slice(0,3).map((r,i,a)=>{let k=i;while(k&&a[k-1].pts===r.pts)k--;return '<span class="pr p'+(k+1)+'"><span class="n">'+(k+1)+'</span><span><span class="nm">'+e(r.n)+'</span><span class="pt">'+r.pts+' PTS</span></span></span>';}).join('')+'<button class="vb" data-s="'+id+'" data-go="ranking">Ver ranking ›</button></span>':'';
   document.getElementById('amc').innerHTML=['s1','s2'].map(id=>SS.find(x=>x.id===id)).filter(Boolean).map(x=>{const c=SER[x.id],L=x.ranking[0],nx=x.next;
-    return '<div class="amk '+c.cls+'">'+(c.cover?'<img class="cv" src="'+c.cover+'" alt="">':'')+'<span class="lg"><img class="'+(c.rd?'rd':'')+'" src="'+c.logo+'" alt=""><span class="lgn">'+e(c.long)+'</span></span><span class="lc">'+(nx?'<button class="nxk" data-s="'+x.id+'" data-nf="'+e(nx.fecha||'')+'" data-umami-event="Proxima fecha '+e(c.long)+'"><span class="nxl">Próxima fecha</span><b class="nxd">'+fdl(nx.date)+'</b><span class="nxv">Ver fecha ›</span></button>':'<div class="nxk off"><span class="nxl">Próxima fecha</span><b class="nxd">Por definir</b></div>')+'<button class="vb" data-s="'+x.id+'" data-go="fechas">Ver fechas ›</button></span>'+t3(x,x.id)+'</div>';}).join('');
+    return '<div class="amk '+c.cls+'">'+(c.cover?'<img class="cv" src="'+c.cover+'" alt="">':'')+'<span class="lg"><img class="'+(c.rd?'rd':'')+'" src="'+c.logo+'" alt=""><span class="lgn">'+e(c.long)+'</span></span><span class="lc">'+(nx?'<button class="nxk" data-s="'+x.id+'" data-nf="'+e(nx.fecha||'')+'" data-umami-event="Proxima fecha '+e(c.long)+'"><span class="nxl">Próxima fecha</span><b class="nxd"><span class="dd">'+new Date(nx.date+'T12:00:00').getDate()+'</span> <span class="mm"><span class="de">de </span>'+new Date(nx.date+'T12:00:00').toLocaleDateString('es-CL',{month:'long'})+'</span></b><span class="nxv">Ver fecha ›</span></button>':'<div class="nxk off"><span class="nxl">Próxima fecha</span><b class="nxd">Por definir</b><span class="nxv" aria-hidden="true" style="visibility:hidden">·</span></div>')+'<button class="vb" data-s="'+x.id+'" data-go="fechas">Ver fechas ›</button></span>'+t3(x,x.id)+'</div>';}).join('');
   const dlg=document.getElementById('amd'),amv=document.getElementById('amv');let curS=null,curT='ranking';let curP=null;
   function waIns(x){const nx=x.next;const t=x.mode==='fija'?'Hola! Me inscribo al '+x.name+(nx?' del '+fd(nx.date,1):'')+'.\nYo: \nMi pareja: ':'Hola! Me inscribo al '+x.name+(nx?' del '+fd(nx.date,1):'')+'.\nNombre: ';return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t);}
   function vRanking(x){if(!x.ranking.length)return '<p class="mt">Todavía no hay resultados.</p>';
