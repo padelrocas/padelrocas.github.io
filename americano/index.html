@@ -465,12 +465,24 @@ function dayFixture(numPairs) {
 }
 
 
-function fixtureFor(f){const r=schedule(f.pairs.length,f.courts||courtsFor(f.pairs.length*2));return f.rot?rotCourts(r,f.pairs.length):r;}
+function fixtureFor(f){const r=schedule(f.pairs.length,f.courts||courtsFor(f.pairs.length*2));return f.rot===2?rotCourts2(r,f.pairs.length,f.fix):f.rot?rotCourts(r,f.pairs.length):r;}
 function permsN(n){const r=[];const a=[...Array(n).keys()];(function g(k){if(k===n){r.push(a.slice());return;}for(let i=k;i<n;i++){[a[k],a[i]]=[a[i],a[k]];g(k+1);[a[k],a[i]]=[a[i],a[k]];}})(0);return r;}
 function rotCourts(rounds,k){const C=Array.from({length:k},()=>({}));
   return rounds.map(r=>{const m=r.matches;let best=m.map((x,i)=>i);
     if(m.length>1&&m.length<7){let bc=1e9;permsN(m.length).forEach(pm=>{let c=0;pm.forEach((mi,ci)=>{m[mi].forEach(p=>{const v=C[p][ci]||0;c+=v*v*2+v;});});if(c<bc){bc=c;best=pm;}});}
     const nm=best.map(mi=>m[mi]);nm.forEach((x,c)=>x.forEach(p=>C[p][c]=(C[p][c]||0)+1));return {matches:nm,rest:r.rest};});}
+function rotCourts2(rounds,k,fix){const nc=Math.max(...rounds.map(r=>r.matches.length));const P=rounds.map(r=>permsN(r.matches.length));let tot=1;P.forEach((x,i)=>{if(i)tot*=x.length;});if(nc<2||tot>300000)return rotCourts(rounds,k);
+  const games=new Array(k).fill(0);rounds.forEach(r=>r.matches.forEach(m=>{games[m[0]]++;games[m[1]]++;}));
+  const C=Array.from({length:k},()=>new Array(nc).fill(0));let best=null,bc=1e18;const cur=new Array(rounds.length);
+  const score=()=>{let c=0;for(let p=0;p<k;p++){let mx=0;for(let q=0;q<nc;q++){const v=C[p][q];c+=v*v;if(v>mx)mx=v;if(!v&&games[p]>=nc)c+=100;}if(fix!=null&&nc===2&&p!==fix&&mx===games[p]&&games[p]>1)c+=1000;}return c;};
+  (function go(ri){if(ri===rounds.length){const c=score();if(c<bc){bc=c;best=cur.slice();}return;}const m=rounds[ri].matches;const opts=ri===0?[P[0][0]]:P[ri];
+    for(const pm of opts){pm.forEach((mi,ci)=>m[mi].forEach(p=>C[p][ci]++));cur[ri]=pm;go(ri+1);pm.forEach((mi,ci)=>m[mi].forEach(p=>C[p][ci]--));}})(0);
+  return rounds.map((r,ri)=>({matches:best[ri].map(mi=>r.matches[mi]),rest:r.rest}));}
+function chooseFix(pairs,date,courts){if(courts!==2||!pairs.length)return undefined;const s=SR();
+  const prev=s.fechas.filter(f=>f.id!==editId&&f.date<date).sort((a,b)=>a.date<b.date?1:-1)[0];const bad=new Set();
+  if(prev){try{const C={};fixtureFor(prev).forEach(r=>r.matches.forEach((m,ci)=>m.forEach(pi=>prev.pairs[pi].forEach(id=>{(C[id]=C[id]||{})[ci]=(C[id][ci]||0)+1;}))));Object.keys(C).forEach(id=>{if(Object.keys(C[id]).length===1)bad.add(id);});}catch(_){}}
+  let cand=pairs.map((p,i)=>i).filter(i=>!pairs[i].some(id=>bad.has(id)));if(!cand.length)cand=pairs.map((p,i)=>i);
+  let h=0;for(const ch of pairs.flat().join('|')+date)h=(h*31+ch.charCodeAt(0))>>>0;return cand[h%cand.length];}
 function schedule(k,courts){
   const base=dayFixture(k);
   if(courts>=Math.floor(k/2))return base.map(r=>({matches:r.matches,rest:r.bye===null?[]:[r.bye]}));
@@ -918,7 +930,7 @@ function viewHoy(){
   h+='<div class="status '+cls+'">'+st+'</div>';
   if(A.opts.length>1)h+='<div class="row"><span class="muted">Canchas:</span>'+A.opts.map(c=>'<button class="btn'+(c===A.courts?' primary':'')+'" data-courts="'+c+'">'+c+' canchas</button>').join('')+'</div>';
   if(A.ok){
-    const f={id:'draft',date:todayDate,pairs:A.pairs,courts:A.courts,results:{},rot:true};
+    const f={id:'draft',date:todayDate,pairs:A.pairs,courts:A.courts,results:{},rot:2,fix:chooseFix(A.pairs,todayDate,A.courts)};
     h+=stepH(3,'Parejas y partidos');
     if(!fija){const counts=pairCounts(s.fechas.filter(x=>x.id!==editId));const reps=A.pairs.filter(p=>counts[pairKey(p[0],p[1])]).length;
       h+='<p class="muted" style="margin:0">'+(reps?reps+' pareja'+(reps>1?'s':'')+' repetida'+(reps>1?'s':'')+'. ':'Todas las parejas son nuevas. ')+'Para cambiar a alguien, toca un nombre y después el otro.</p>'+pairsHTML(f,true,counts)+'<button class="linkbtn" id="otra">Hacer otro sorteo</button>';}
@@ -948,7 +960,7 @@ function resetArmar(){fpairs=[];editId=null;attend=new Set();teamSel=new Set();d
 function guardarFecha(){
   const s=SR(), A=armarState(), date=todayDate||isoToday();
   if(editId==='next')delete s.next; else if(editId)s.fechas=s.fechas.filter(f=>f.id!==editId);
-  if(A.ok){s.fechas.push({id:editId&&editId!=='next'?editId:'f'+Date.now(),date,courts:A.courts,pairs:A.pairs.map(p=>p.slice()),results:{},rot:true});if(s.next&&s.next.date===date)delete s.next;}
+  if(A.ok){s.fechas.push({id:editId&&editId!=='next'?editId:'f'+Date.now(),date,courts:A.courts,pairs:A.pairs.map(p=>p.slice()),results:{},rot:2,fix:chooseFix(A.pairs,date,A.courts)});if(s.next&&s.next.date===date)delete s.next;}
   else s.next={date,players:A.players};
   const was=editId; resetArmar(); save(was?'Fecha actualizada':'Fecha guardada');
 }
