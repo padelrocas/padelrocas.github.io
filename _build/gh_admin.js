@@ -68,8 +68,9 @@ function webData(st){const old=cur;const N=id=>P(id).name;const res=[];
         table:rk.map((r,pos)=>({i:r.i,pj:r.pj,pg:r.pg,gf:r.gf,gc:r.gc,pts:(dw===null?0:(intl?placePts(f,pos):kk-pos))+(intl?0:r.pg*wv)})),complete:ok,winner:ok&&rk.length?rk[0].i:null,rounds,asado:(f.asado||[]).map(N)};});
     const today=isoToday();let next=null;const up=fechas.filter(f=>!f.played&&f.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
     if(up)next={date:up.date,fecha:up.id};else if(s.next&&s.next.date>=today)next={date:s.next.date,players:(s.next.players||[]).map(N)};
+    const _pf=playedFechas();const _mv={};if(_pf.length>=2){const _prev=playerRanking(_pf[0].id);const _pp={};_prev.forEach((r,i)=>{if(r.fechas)_pp[r.id]=i;});pr.forEach((r,i)=>{if(!r.fechas)return;_mv[r.id]=(r.id in _pp)?_pp[r.id]-i:'new';});}
     res.push({id:s.id,name:s.name,mode:s.mode||'',intl:s.scoring==='intl',
-      ranking:pr.map(r=>({n:N(r.id),pts:r.pts,f:r.fechas,pj:r.pj,pg:r.pg,dg:r.gf-r.gc,first:r.first,asado:r.asado||0,det:detX(r.id)})),fechas,next});}
+      ranking:pr.map(r=>({n:N(r.id),pts:r.pts,f:r.fechas,pj:r.pj,pg:r.pg,dg:r.gf-r.gc,first:r.first,asado:r.asado||0,det:detX(r.id),mv:_mv[r.id]})),fechas,next});}
   cur=old;return {updated:isoToday(),savedAt:st.savedAt,series:res};}
 let ghBusy=false;
 async function ghSave(msg){

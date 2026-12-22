@@ -6,7 +6,7 @@ const [,,src,dst]=process.argv;
 const h=fs.readFileSync(src,'utf8');
 const state=JSON.parse(h.match(/<script id="state"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const lines=h.split('\n');
-const want=['function fixtureFor','function permsN','function rotCourts','function schedule','function dayFixture','function courtsFor','function played','function matchWinner','function ranking(','function defPts','function hasPts','function fechaType','function dayWinner','const INTL','function isIntl','function placePts','function xtra','function playerRanking','function P(','function SR','function isoToday'];
+const want=['function fixtureFor','function permsN','function rotCourts','function schedule','function dayFixture','function courtsFor','function played','function matchWinner','function ranking(','function defPts','function hasPts','function fechaType','function dayWinner','const INTL','function isIntl','function placePts','function xtra','function playerRanking','function playedFechas','function sortedFechas','function P(','function SR','function isoToday'];
 let code='';
 for(const w of want){const i=lines.findIndex(l=>l.startsWith(w));if(i<0){console.error('falta',w);process.exit(1);}
  let j=i+1;while(j<lines.length&&!/^(function |const |let |var |\/\/|document|window|\(|render|async )/.test(lines[j]))j++;
@@ -28,8 +28,9 @@ for(const s of state.series){cur=s.id;
   const today=isoToday();
   let next=null;const up=fechas.filter(f=>!f.played&&f.date>=today).sort((a,b)=>a.date<b.date?-1:1)[0];
   if(up)next={date:up.date,fecha:up.id};else if(s.next&&s.next.date>=today)next={date:s.next.date,players:(s.next.players||[]).map(N)};
-  res.push({id:s.id,name:s.name,mode:s.mode||'',intl:s.scoring==='intl',
-    ranking:pr.map(r=>({n:N(r.id),pts:r.pts,f:r.fechas,pj:r.pj,pg:r.pg,dg:r.gf-r.gc,first:r.first,asado:r.asado||0,det:detX(r.id)})),
+  const _pf=playedFechas();const _mv={};if(_pf.length>=2){const _prev=playerRanking(_pf[0].id);const _pp={};_prev.forEach((r,i)=>{if(r.fechas)_pp[r.id]=i;});pr.forEach((r,i)=>{if(!r.fechas)return;_mv[r.id]=(r.id in _pp)?_pp[r.id]-i:'new';});}
+    res.push({id:s.id,name:s.name,mode:s.mode||'',intl:s.scoring==='intl',
+    ranking:pr.map(r=>({n:N(r.id),pts:r.pts,f:r.fechas,pj:r.pj,pg:r.pg,dg:r.gf-r.gc,first:r.first,asado:r.asado||0,det:detX(r.id),mv:_mv[r.id]})),
     fechas,next});}
 return {updated:new Date().toISOString().slice(0,10),savedAt:state.savedAt,series:res};})()`);
 const json=JSON.stringify(out).replace(/</g,'\\u003c');
