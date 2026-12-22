@@ -37,6 +37,7 @@ async function ghInit(){
       try{localStorage.setItem('padelrocas_gh',GH.tok);}catch(_){}
       try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(_){}
       if((st.savedAt||0)>=(state.savedAt||0))state=migrate(st);
+      GH.base=Math.max(st.savedAt||0,state.savedAt||0);
       isAdmin=true;realAdmin=true;return;
     }catch(e){
       GH.tok=null;
@@ -81,6 +82,9 @@ async function ghSave(msg){
   for(let attempt=0;attempt<2;attempt++){
     try{
       const ref=await ghF('/git/ref/heads/'+GH.br);const base=ref.object.sha;const com=await ghF('/git/commits/'+base);
+      {let rs=null;try{rs=JSON.parse(await ghF('/contents/_build/state.json?ref='+base,{raw:true}));}catch(_){}
+       if(rs&&GH.base&&(rs.savedAt||0)>GH.base){ghBusy=false;try{localStorage.setItem('americanos4ta',JSON.stringify(state));}catch(_){}toast('Hay una versión más nueva en la web. Recarga la página antes de guardar.');return;}
+       if(rs){const ids=new Set((st.series||[]).flatMap(x=>(x.fechas||[]).map(f=>f.id)));const lost=(rs.series||[]).flatMap(x=>(x.fechas||[])).filter(f=>!ids.has(f.id)).length;if(lost>1&&!/borrad/i.test(msg||'')){ghBusy=false;toast('No guardé: se perderían '+lost+' fechas. Recarga la página.');return;}}}
       let am=await ghF('/contents/americano/index.html?ref='+base,{raw:true});
       let web=await ghF('/contents/index.html?ref='+base,{raw:true});
       am=am.replace(/(<script id="state" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+sj+b);
@@ -91,6 +95,7 @@ async function ghSave(msg){
         {path:'index.html',mode:'100644',type:'blob',content:web}]}});
       const c=await ghF('/git/commits',{method:'POST',body:{message:'Americanos: '+(msg||'cambios')+' (desde la app)',tree:tree.sha,parents:[base]}});
       await ghF('/git/refs/heads/'+GH.br,{method:'PATCH',body:{sha:c.sha}});
+      GH.base=st.savedAt||Date.now();
       ghBusy=false;toast((msg||'Guardado')+' · en la web en 1-2 min');return;
     }catch(e){if(attempt===0&&(e.status===409||e.status===422))continue;ghBusy=false;
       try{localStorage.setItem('americanos4ta',JSON.stringify(state));}catch(_){}

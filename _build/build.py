@@ -3,6 +3,12 @@ D=os.path.dirname(os.path.abspath(__file__))
 tpl=open(os.path.join(D,'template.html')).read()
 st=json.load(open(sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'state.json')))
 st.pop('ui',None)
+import subprocess
+try:
+    _old=json.loads(subprocess.check_output(['git','-C',D,'show','HEAD:_build/state.json'],stderr=subprocess.DEVNULL))
+    if (st.get('savedAt') or 0)<(_old.get('savedAt') or 0) and os.environ.get('FORZAR')!='1':
+        sys.exit('ALTO: este estado es MAS VIEJO que el del repo (savedAt %s < %s). No se publica.'%(st.get('savedAt'),_old.get('savedAt')))
+except subprocess.CalledProcessError: pass
 for p in st['players']:
     if not p.get('deleted'): p['active']=True
 js=json.dumps(st,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
