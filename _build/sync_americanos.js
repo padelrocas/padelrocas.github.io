@@ -6,7 +6,7 @@ const [,,src,dst]=process.argv;
 const h=fs.readFileSync(src,'utf8');
 const state=JSON.parse(h.match(/<script id="state"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const lines=h.split('\n');
-const want=['function fixtureFor','function permsN','function rotCourts','function schedule','function dayFixture','function courtsFor','function played','function matchWinner','function ranking(','function defPts','function hasPts','function fechaType','function dayWinner','const INTL','function isIntl','function placePts','function xtra','function playerRanking','function playedFechas','function sortedFechas','function P(','function SR','function isoToday'];
+const want=['function fixtureFor','function permsN','function rotCourts','function schedule','function dayFixture','function courtsFor','function played','function matchWinner','function ranking(','function defPts','function hasPts','function fechaType','function dayWinner','const INTL','function isIntl','function placePts','function xtra','function amPts','function playerRanking','function playedFechas','function sortedFechas','function P(','function SR','function isoToday'];
 let code='';
 for(const w of want){const i=lines.findIndex(l=>l.startsWith(w));if(i<0){console.error('falta',w);process.exit(1);}
  let j=i+1;while(j<lines.length&&!/^(function |const |let |var |\/\/|document|window|\(|render|async )/.test(lines[j]))j++;

@@ -56,7 +56,7 @@ function detX(id){const intl=isIntl(),cfgAll=defPts();const ev=[];const nmx=x=>P
       if(!intl){const wv=+cfg.win||0;L.push([r.pg+' partido'+(r.pg===1?'':'s')+' ganado'+(r.pg===1?'':'s')+' × '+wv,r.pg*wv]);}
       extras();sub='con '+nmx(f.pairs[i].find(x=>x!==id));}
     ev.push({d:f.date,s:sub,L});});
-  if(intl)(SR().amistosos||[]).filter(a=>a.players.includes(id)).forEach(a=>{const sub='Amistoso'+(a.pairs?' con '+nmx(a.pairs.find(p=>p.includes(id)).find(x=>x!==id)):'');ev.push({d:a.date,s:sub,L:[['Partido amistoso',10]]});});
+  if(intl)(SR().amistosos||[]).filter(a=>a.players.includes(id)).forEach(a=>{const sub='Amistoso'+(a.pairs?' con '+nmx(a.pairs.find(p=>p.includes(id)).find(x=>x!==id)):'');ev.push({d:a.date,s:sub,L:[[amPts(a,id)===10?'Amistoso ganado':'Amistoso perdido',amPts(a,id)]]});});
   return ev.sort((x,y)=>x.d<y.d?-1:1);}
 function webData(st){const old=cur;const N=id=>P(id).name;const res=[];
   for(const s of st.series){cur=s.id;

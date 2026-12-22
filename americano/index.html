@@ -583,7 +583,7 @@ function detX(id){const intl=isIntl(),cfgAll=defPts();const ev=[];const nmx=x=>P
       if(!intl){const wv=+cfg.win||0;L.push([r.pg+' partido'+(r.pg===1?'':'s')+' ganado'+(r.pg===1?'':'s')+' × '+wv,r.pg*wv]);}
       extras();sub='con '+nmx(f.pairs[i].find(x=>x!==id));}
     ev.push({d:f.date,s:sub,L});});
-  if(intl)(SR().amistosos||[]).filter(a=>a.players.includes(id)).forEach(a=>{const sub='Amistoso'+(a.pairs?' con '+nmx(a.pairs.find(p=>p.includes(id)).find(x=>x!==id)):'');ev.push({d:a.date,s:sub,L:[['Partido amistoso',10]]});});
+  if(intl)(SR().amistosos||[]).filter(a=>a.players.includes(id)).forEach(a=>{const sub='Amistoso'+(a.pairs?' con '+nmx(a.pairs.find(p=>p.includes(id)).find(x=>x!==id)):'');ev.push({d:a.date,s:sub,L:[[amPts(a,id)===10?'Amistoso ganado':'Amistoso perdido',amPts(a,id)]]});});
   return ev.sort((x,y)=>x.d<y.d?-1:1);}
 function webData(st){const old=cur;const N=id=>P(id).name;const res=[];
   for(const s of st.series){cur=s.id;
@@ -682,6 +682,7 @@ const INTL={2:[100,70,50,30,20,10],3:[150,110,80,60,40,25]};
 function isIntl(s){s=s||SR();return s.scoring==='intl';}
 function placePts(f,pos){const c=(f.courts||courtsFor(f.pairs.length*2))>=3?3:2;return INTL[c][pos]||0;}
 function xtra(f,id){return ((f.parrilla||[]).includes(id)?5:0)+((f.compra||[]).includes(id)?5:0);}
+function amPts(a,id){if(!a.pairs||!a.score)return 10;const w=matchWinner(a.score);if(w===null)return 5;return a.pairs[w].includes(id)?10:5;}
 function xboxIds(f,k){const pl=[].concat(...f.pairs);const L=f[k]||[];return pl.concat(state.players.filter(p=>!pl.includes(p.id)&&(p.active!==false||L.includes(p.id))).map(p=>p.id));}
 function xbox(f,k,t){const L=f[k]||[];return '<h3 class="pth" style="margin-top:10px">'+t+'</h3><p class="muted" style="margin:0 0 6px">Puede ser alguien que no jugó.</p><div class="grid2">'+xboxIds(f,k).map(id=>'<label class="pick'+(L.includes(id)?' on':'')+'"><input type="checkbox" data-'+k+'="'+f.id+'" value="'+id+'"'+(L.includes(id)?' checked':'')+'>'+nm(id)+'</label>').join('')+'</div>';}
 function playerRanking(skipId){
@@ -700,7 +701,7 @@ function playerRanking(skipId){
       if(w===i){s.first++;}});});
     if(intl){const pl=[].concat(...f.pairs);[...new Set([].concat(f.parrilla||[],f.compra||[]))].filter(id=>!pl.includes(id)).forEach(id=>{get(id).pts+=xtra(f,id);});}
   }
-  if(intl&&!skipId)(SR().amistosos||[]).forEach(a=>a.players.forEach(id=>{const s=get(id);s.pts+=10;s.amis++;}));
+  if(intl&&!skipId)(SR().amistosos||[]).forEach(a=>a.players.forEach(id=>{const s=get(id);s.pts+=amPts(a,id);s.amis++;}));
   return Object.values(S).sort((a,b)=>(hasPts()?b.pts-a.pts:0)||b.pg-a.pg||(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf||P(a.id).name.localeCompare(P(b.id).name,'es'));
 }
 function fechaPtsFor(f,intl){const out={};if(!played(f))return out;const rk=ranking(f);const cfg=defPts()[fechaType(f)]||{};const k=f.pairs.length;
@@ -712,7 +713,7 @@ function vueltas(){
   const total=fijos.length*(fijos.length-1)/2; if(total<1)return null;
   const intl=isIntl(); const done=[]; let cov=new Set(), pts={}, start=null, n=1;
   const list=SR().fechas.filter(played).sort((a,b)=>a.date<b.date?-1:1);
-  const addAm=(from,to)=>(s.amistosos||[]).forEach(a=>{if(a.date>=from&&a.date<=to)a.players.forEach(id=>{pts[id]=(pts[id]||0)+10;});});
+  const addAm=(from,to)=>(s.amistosos||[]).forEach(a=>{if(a.date>=from&&a.date<=to)a.players.forEach(id=>{pts[id]=(pts[id]||0)+amPts(a,id);});});
   list.forEach(f=>{if(!start)start=f.date;
     const fp=fechaPtsFor(f,intl);Object.keys(fp).forEach(id=>pts[id]=(pts[id]||0)+fp[id]);
     f.pairs.forEach(([a,b])=>{if(fs.has(a)&&fs.has(b))cov.add(pairKey(a,b));});
@@ -751,10 +752,10 @@ function playerDetail(id,tot){
     ev.push({date:f.date,sub,L});});
   if(intl)(SR().amistosos||[]).filter(a=>a.players.includes(id)).forEach(a=>{
     const sub='Amistoso'+(a.pairs?' con '+nm(a.pairs.find(p=>p.includes(id)).find(x=>x!==id))+(a.score?' · '+(a.pairs[0].includes(id)?a.score[0]+'-'+a.score[1]:a.score[1]+'-'+a.score[0]):''):'');
-    ev.push({date:a.date,sub,L:[['Partido amistoso',10]]});});
+    ev.push({date:a.date,sub,L:[[amPts(a,id)===10?'Amistoso ganado':'Amistoso perdido',amPts(a,id)]]});});
   if(!ev.length)return '<div class="pldet"><p class="muted">Todavía no juega ninguna fecha.</p></div>';
   ev.sort((x,y)=>x.date<y.date?-1:1);
-  const h=ev.map(e=>{const t=e.L.reduce((a,x)=>a+x[1],0);sum+=t;return '<div class="pdev"><div class="pdh"><span><b>'+fmtDate(e.date)+'</b> <span class="muted">'+e.sub+'</span></span><b class="pdt">'+t+'</b></div>'+e.L.map(x=>li(x[0],(x[1]>0&&e.L.indexOf(x)>0||x[0]==='Partido amistoso'||e.sub==='No jugó'?'+':'')+x[1])).join('')+'</div>';}).join('');
+  const h=ev.map(e=>{const t=e.L.reduce((a,x)=>a+x[1],0);sum+=t;return '<div class="pdev"><div class="pdh"><span><b>'+fmtDate(e.date)+'</b> <span class="muted">'+e.sub+'</span></span><b class="pdt">'+t+'</b></div>'+e.L.map(x=>li(x[0],(x[1]>0&&e.L.indexOf(x)>0||/^Amistoso/.test(x[0])||e.sub==='No jugó'?'+':'')+x[1])).join('')+'</div>';}).join('');
   return '<div class="pldet">'+h+'<div class="pdtot"><span>Total</span><b>'+sum+' pts</b></div></div>';
 }
 function viewRanking(){
@@ -975,7 +976,7 @@ function amText(a){if(!a.pairs)return a.players.map(nm).join(' · ');const sc=a.
 function viewAmistosos(){
   const s=SR(); const list=(s.amistosos||[]).slice().sort((a,b)=>a.date<b.date?1:-1);
   const act=state.players.filter(p=>p.active!==false);
-  let h='<div class="card"><h2>Anotar amistoso</h2><p class="muted" style="margin:0">Solo partidos jugados en el club. Elige las parejas y anota los games. Cada jugador suma +10 en el ranking de '+esc(s.name)+'.</p>'+
+  let h='<div class="card"><h2>Anotar amistoso</h2><p class="muted" style="margin:0">Solo partidos jugados en el club. Elige las parejas y anota los games. Los ganadores suman +10 y los que pierden +5 en el ranking de '+esc(s.name)+'.</p>'+
     '<input type="date" class="field" id="amDate" value="'+(amDate||isoToday())+'" aria-label="Fecha del amistoso" style="flex:0 0 auto">'+
     (()=>{const sel=i=>'<select class="field" data-amk="'+i+'" aria-label="Jugador"><option value="">Elegir jugador</option>'+act.filter(p=>p.id===amPick[i]||!amPick.includes(p.id)).map(p=>'<option value="'+p.id+'"'+(amPick[i]===p.id?' selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select>';
       const scin=i=>'<input class="score" inputmode="numeric" data-amsc="'+i+'" value="'+esc(amSc[i])+'" aria-label="Games pareja '+(i+1)+'">';
@@ -1070,7 +1071,7 @@ function viewBases(bs){
   '<section><h3>5. Puntaje para el ranking</h3>'+(intl?
    '<p>Los puntos se dan por el <b>lugar en que termina tu pareja</b> en el día.</p><table class="bt"><thead><tr><th>Lugar del día</th><th>2 canchas</th><th>3 canchas</th></tr></thead><tbody>'+
    '<tr><td>1°</td><td>100</td><td>150</td></tr><tr><td>2°</td><td>70</td><td>110</td></tr><tr><td>3°</td><td>50</td><td>80</td></tr><tr><td>4°</td><td>30</td><td>60</td></tr><tr><td>5°</td><td>–</td><td>40</td></tr><tr><td>6°</td><td>–</td><td>25</td></tr></tbody></table>'+
-   '<h3 style="margin-top:6px">Puntos extra</h3><table class="bt"><tbody><tr><td>Te quedas al asado</td><td><b>+10</b></td></tr><tr><td>Parrillero del día</td><td><b>+5</b></td></tr><tr><td>Vas a comprar las cosas del asado</td><td><b>+5</b></td></tr><tr><td>Cada partido amistoso jugado en el club</td><td><b>+10</b></td></tr></tbody></table>':fija?
+   '<h3 style="margin-top:6px">Puntos extra</h3><table class="bt"><tbody><tr><td>Te quedas al asado</td><td><b>+10</b></td></tr><tr><td>Parrillero del día</td><td><b>+5</b></td></tr><tr><td>Vas a comprar las cosas del asado</td><td><b>+5</b></td></tr><tr><td>Partido amistoso ganado en el club</td><td><b>+10</b></td></tr><tr><td>Partido amistoso perdido en el club</td><td><b>+5</b></td></tr></tbody></table>':fija?
    '<table class="bt"><tbody><tr><td>Partido ganado</td><td>3</td></tr><tr><td>Partido perdido</td><td>0</td></tr><tr><td>1° lugar del día</td><td>6</td></tr><tr><td>2° lugar</td><td>5</td></tr><tr><td>3° lugar</td><td>4</td></tr><tr><td>4° lugar</td><td>3</td></tr><tr><td>5° lugar</td><td>2</td></tr><tr><td>6° lugar</td><td>1</td></tr></tbody></table>':
    '<table class="bt"><thead><tr><th></th><th>2 canchas</th><th>3 canchas</th></tr></thead><tbody>'+
    '<tr><td>Partido ganado</td><td>2</td><td>3</td></tr><tr><td>Partido perdido</td><td>0</td><td>0</td></tr>'+
