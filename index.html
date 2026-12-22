@@ -431,7 +431,7 @@ footer img{height:30px;width:auto}
 .avp p{font-size:13px;color:var(--mut);margin-bottom:14px}
 .avp form{text-align:left;display:grid;gap:4px}
 .avp label{font-size:12px;font-weight:700;margin-top:6px}
-.avp input{font:500 15px Montserrat,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%}
+.avp input{font:500 16px Montserrat,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:12px;width:100%}
 .avp .ch{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 10px}
 .avp .ch button{font:600 13px Montserrat,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .avp .ch button[aria-pressed=true]{background:var(--cg);border-color:var(--cg);color:#fff}
@@ -468,6 +468,7 @@ header .lg{justify-self:center;grid-column:2}header .ec{justify-self:end;grid-co
 .mn nav a:active{color:var(--lime)}
 .mn .btn{margin-top:auto;background:var(--lime);color:var(--g);justify-content:center}
 body.mno{overflow:hidden}
+input,select,textarea{font-size:max(16px,1em)}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="81fb9567-6158-423e-80b3-b4499edab119" data-domains="clubpadelrocas.cl"></script>
 </head>
@@ -683,13 +684,13 @@ window.AVISO={on:true,id:'cuarta-2026-12-22d',titulo:'¿Quieres jugar el america
     document.getElementById('avh').textContent=AVISO.titulo;document.getElementById('avs').textContent=AVISO.sub;document.getElementById('avk').textContent=AVISO.listo;w.querySelector('[data-p="1"] .go').textContent=AVISO.btn1;w.querySelector('form .go').textContent=AVISO.btn2;
     const P=n=>{w.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!=n);w.classList.toggle('big',n>1);};
     const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
-    const cerrar=x=>{w.classList.remove('on');setTimeout(()=>w.hidden=true,300);if(x&&!st.ok){st.c=Date.now();save();}};
+    const cerrar=x=>{if(document.activeElement&&w.contains(document.activeElement))document.activeElement.blur();w.classList.remove('on');setTimeout(()=>w.hidden=true,300);if(x&&!st.ok){st.c=Date.now();save();}};
     w.querySelector('.x').onclick=()=>cerrar(1);
     w.querySelector('[data-p="1"] .go').onclick=()=>{P(2);document.getElementById('avn').focus();};
     let cat=AVISO.cats.length===1?AVISO.cats[0]:'';const box=document.getElementById('avc');
     AVISO.cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===cat);box.appendChild(b);});
     const cs=[...box.children];cs.forEach(b=>b.onclick=()=>{cat=b.textContent;cs.forEach(o=>o.setAttribute('aria-pressed',o===b));});
-    const f=w.querySelector('form');f.onsubmit=ev=>{ev.preventDefault();if(!cat){box.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});return;}
+    const f=w.querySelector('form');f.onsubmit=ev=>{ev.preventDefault();if(document.activeElement)document.activeElement.blur();if(!cat){box.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});return;}
       const d=new URLSearchParams(new FormData(f));d.set('cat',cat);d.set('conv',AVISO.titulo);const g=f.querySelector('.go');g.disabled=true;
       fetch(AVISA,{method:'POST',mode:'no-cors',body:d}).catch(()=>{}).finally(()=>{st.ok=1;save();document.getElementById('avl').textContent='¡Listo, '+(f.nombre.value.trim().split(' ')[0]||'')+'!';P(3);setTimeout(()=>cerrar(0),4000);});};
     const abrir=()=>{P(1);w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));};
