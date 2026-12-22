@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* partir siempre arriba */
 try{if('scrollRestoration' in history)history.scrollRestoration='manual';var h=location.hash;if(h&&h!=='#avisame'&&!/^#am-s\d$/.test(h))history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-addEventListener('pageshow',function(){scrollTo(0,0);});addEventListener('load',function(){if(!/^#am-s\d$/.test(location.hash))scrollTo(0,0);});</script>
+function up(){if(!/^#am-s\d$/.test(location.hash))scrollTo({top:0,left:0,behavior:'instant'});}addEventListener('pageshow',up);addEventListener('load',up);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -25,7 +25,7 @@ addEventListener('pageshow',function(){scrollTo(0,0);});addEventListener('load',
 <meta name="claude:search" content="Sitio web limpio de un club de pádel en Santo Domingo, pensado para el celular. Portada con video aéreo de las canchas y botón Reserva tu cancha, valores por hora, americanos y rankings, clases con profes, banner para descargar la app, Instagram, auspiciadores, ubicación y botón flotante de WhatsApp.">
 <meta name="theme-color" content="#f2f1ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light;--bg:#f2f1ec;--ink:#12261a;--mut:rgba(18,38,26,.64);--line:rgba(18,38,26,.12);--g:#0b2419;--cg:#2A6422;--cg2:#1f4d19;--lime:#d7e83a;--iv:#f3f1ea;--pad:max(4vw,14px)}
 *{box-sizing:border-box;min-width:0}
@@ -439,13 +439,13 @@ footer img{height:30px;width:auto}
 .avp .go:disabled{opacity:.6}
 .avp .ok{font-size:11px;color:var(--mut);text-align:center;margin-top:8px}
 .avp .hp{position:absolute;left:-9999px}
-.avp:not(.big){position:absolute;top:12px;right:12px;left:auto;bottom:auto;width:min(236px,calc(100% - 24px));padding:13px 14px 12px;transform:translateY(-8px)}
+.avp:not(.big){position:fixed;top:calc(max(12px,env(safe-area-inset-top,0px)) + 72px);right:calc(var(--pad) + 10px);left:auto;bottom:auto;width:min(236px,calc(100% - 24px));padding:13px 14px 12px;transform:translateY(-8px)}
 .avp:not(.big).on{transform:none}
 .avp:not(.big) h3{font-size:15px;margin:0 20px 3px}
 .avp:not(.big) p{font-size:11.5px;line-height:1.35;margin-bottom:8px}
 .avp:not(.big) .go{padding:9px;font-size:13.5px}
 .avp:not(.big) .x{top:8px;right:8px;width:26px;height:26px;font-size:16px}
-@media(min-width:900px){.avp:not(.big){top:24px;right:24px;width:300px;padding:22px 20px 20px}.avp:not(.big) h3{font-size:19px}.avp:not(.big) p{font-size:13px}}
+@media(min-width:900px){.avp:not(.big){top:90px;right:calc(var(--pad) + 24px);width:300px;padding:22px 20px 20px}.avp:not(.big) h3{font-size:19px}.avp:not(.big) p{font-size:13px}}
 .avp [hidden]{display:none!important}.avp form h3{text-align:center}
 .avp .tick{font-size:34px;color:var(--cg);line-height:1}
 .hb{display:none}
@@ -501,8 +501,8 @@ body.mno{overflow:hidden}
   <div data-p="3" hidden><div class="tick">✓</div><h3 id="avl">¡Listo!</h3><p style="margin:0" id="avk"></p></div>
 </div>
 <script>/* VENTANITA (Cristian la prende/apaga por chat). on: true/false · id: cambiarlo en cada convocatoria nueva · cats: categorías · btn1/btn2: texto botones */
-window.AVISO={on:true,id:'cuarta-2026-12-22c',titulo:'¿Quieres jugar el americano de Cuarta?',sub:'Déjanos tus datos y te contamos cuándo es el próximo.',cats:['Cuarta'],listo:'Te contaremos cuándo es el próximo americano de Cuarta.',btn1:'Quiero información',btn2:'Quiero información'};
-(function(){var A=window.AVISO,w=document.getElementById("avp"),st={};try{st=JSON.parse(localStorage.getItem("pr_avisa_"+A.id)||"{}")}catch(e){}document.getElementById("avh").textContent=A.titulo;document.getElementById("avs").textContent=A.sub;w.querySelector("[data-p='1'] .go").textContent=A.btn1;if(location.hash==="#avisame"||(A.on&&!st.ok&&!(st.c&&Date.now()-st.c<864e5))){w.hidden=false;w.classList.add("on","now");}})();</script>
+window.AVISO={on:true,id:'cuarta-2026-12-22d',titulo:'¿Quieres jugar el americano de Cuarta?',sub:'Déjanos tus datos y te contamos cuándo es el próximo.',cats:['Cuarta'],listo:'Te contaremos cuándo es el próximo americano de Cuarta.',btn1:'Quiero información',btn2:'Quiero información'};
+(function(){var A=window.AVISO,w=document.getElementById("avp"),st={};try{st=JSON.parse(localStorage.getItem("pr_avisa_"+A.id)||"{}")}catch(e){}document.getElementById("avh").textContent=A.titulo;document.getElementById("avs").textContent=A.sub;w.querySelector("[data-p='1'] .go").textContent=A.btn1;if(location.hash==="#avisame"||(A.on&&!st.ok)){w.hidden=false;w.classList.add("on","now");}})();</script>
   <div class="bg" aria-hidden="true"><video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero.jpg" src="img/hero.mp4"></video></div>
   <div class="t">
     <h1 class="srh">Club Padel Rocas, Santo Domingo</h1>
