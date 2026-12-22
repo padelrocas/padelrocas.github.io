@@ -670,25 +670,27 @@ body.mno{overflow:hidden}
   {const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(u);const h=ios?'https://apps.apple.com/app/id6444912941':and?'https://play.google.com/store/apps/details?id=com.easycancha.padelrocas':null;if(h)document.querySelectorAll('.ecg').forEach(a=>a.href=h);}
   // ===== VENTANITA DE INSCRIPCIÓN (Cristian la prende/apaga por chat) =====
   // on: true/false · btn1/btn2: texto de los botones (ej. 'Inscribirme') · id: cambiarlo en cada convocatoria nueva (vuelve a salirle a todos) · cats: categorías que se muestran
-  const AVISO={on:true,id:'cuarta-2026-12-22',titulo:'¿Quieres jugar el americano de Cuarta?',sub:'Déjanos tus datos y te contamos cuándo es el próximo.',cats:['Cuarta'],listo:'Te contaremos cuándo es el próximo americano de Cuarta.',btn1:'Quiero información',btn2:'Quiero información'};
+  const AVISO={on:true,id:'cuarta-2026-12-22b',titulo:'¿Quieres jugar el americano de Cuarta?',sub:'Déjanos tus datos y te contamos cuándo es el próximo.',cats:['Cuarta'],listo:'Te contaremos cuándo es el próximo americano de Cuarta.',btn1:'Quiero información',btn2:'Quiero información'};
   // URL del Apps Script de la planilla privada de Cristian (guarda inscritos y le avisa por correo)
   {const AVISA="https://script.google.com/macros/s/AKfycbynUr06kTCeYzz51mqWjeWbzrrWP2-ZRq_PXELU-IzzHATmJpV-s3n3Xa4Jg4I4Dc5J/exec";
   const w=document.getElementById('avp');const K='pr_avisa_'+AVISO.id;let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-  const forzar=location.hash==='#avisame';
-  if(w&&(AVISO.on||forzar)&&(forzar||(!st.ok&&!(st.v&&Date.now()-st.v<7*864e5)))){
+  if(w){
     document.getElementById('avh').textContent=AVISO.titulo;document.getElementById('avs').textContent=AVISO.sub;document.getElementById('avk').textContent=AVISO.listo;w.querySelector('[data-p="1"] .go').textContent=AVISO.btn1;w.querySelector('form .go').textContent=AVISO.btn2;
     const P=n=>{w.querySelectorAll('[data-p]').forEach(x=>x.hidden=x.dataset.p!=n);w.classList.toggle('big',n>1);};
-    const save=()=>localStorage.setItem(K,JSON.stringify(st));
-    const cerrar=()=>{w.classList.remove('on');setTimeout(()=>w.hidden=true,300);};
-    w.querySelector('.x').onclick=cerrar;
+    const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+    const cerrar=x=>{w.classList.remove('on');setTimeout(()=>w.hidden=true,300);if(x&&!st.ok){st.c=Date.now();save();}};
+    w.querySelector('.x').onclick=()=>cerrar(1);
     w.querySelector('[data-p="1"] .go').onclick=()=>{P(2);document.getElementById('avn').focus();};
     let cat=AVISO.cats.length===1?AVISO.cats[0]:'';const box=document.getElementById('avc');
     AVISO.cats.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.setAttribute('aria-pressed',c===cat);box.appendChild(b);});
     const cs=[...box.children];cs.forEach(b=>b.onclick=()=>{cat=b.textContent;cs.forEach(o=>o.setAttribute('aria-pressed',o===b));});
     const f=w.querySelector('form');f.onsubmit=ev=>{ev.preventDefault();if(!cat){box.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});return;}
       const d=new URLSearchParams(new FormData(f));d.set('cat',cat);d.set('conv',AVISO.titulo);const g=f.querySelector('.go');g.disabled=true;
-      fetch(AVISA,{method:'POST',mode:'no-cors',body:d}).catch(()=>{}).finally(()=>{st.ok=1;save();document.getElementById('avl').textContent='¡Listo, '+(f.nombre.value.trim().split(' ')[0]||'')+'!';P(3);setTimeout(cerrar,4000);});};
-    setTimeout(()=>{if(!forzar&&!st.ok){st.v=Date.now();save();}w.hidden=false;requestAnimationFrame(()=>w.classList.add('on'));},forzar?300:6000);
+      fetch(AVISA,{method:'POST',mode:'no-cors',body:d}).catch(()=>{}).finally(()=>{st.ok=1;save();document.getElementById('avl').textContent='¡Listo, '+(f.nombre.value.trim().split(' ')[0]||'')+'!';P(3);setTimeout(()=>cerrar(0),4000);});};
+    const abrir=()=>{P(1);w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add('on')));};
+    // sale en cada visita hasta que la cierre (vuelve al día siguiente) o se inscriba (no vuelve en esta convocatoria)
+    if(location.hash==='#avisame'||(AVISO.on&&!st.ok&&!(st.c&&Date.now()-st.c<864e5)))setTimeout(abrir,700);
+    addEventListener('hashchange',()=>{if(location.hash==='#avisame')abrir();});
   }}
   {const m=document.getElementById('mn'),hb=document.querySelector('.hb');const set=o=>{m.classList.toggle('on',o);m.setAttribute('aria-hidden',!o);hb.setAttribute('aria-expanded',o);document.body.classList.toggle('mno',o);};
   hb.onclick=()=>set(true);m.querySelector('.cl').onclick=()=>set(false);m.querySelector('.bk').onclick=()=>set(false);m.querySelectorAll('nav a').forEach(a=>a.onclick=()=>set(false));addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});}
