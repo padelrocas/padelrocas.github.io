@@ -596,6 +596,7 @@ html.rv-on #americanos.vis .tp .pr.p1 .n{animation:oro 1.6s ease 1.1s both}
 @media(min-width:900px){.rkt{gap:16px}.jf{flex-basis:264px}.rkf{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:12px}.rkf .nx3{grid-column:auto}
 .rka2{display:grid;place-items:center;position:absolute;z-index:3;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:#fff;color:#18221a;font:700 24px/1 Montserrat,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}.rka2[hidden]{display:none}.rka2.iz{left:22px}.rka2.de{right:22px}}
 @media(max-width:359px){#americanos .rkh h2.ti{font-size:32px}.rkb{padding:0 11px;font-size:12.5px;gap:7px}}
+@media(min-width:760px){.rkh{justify-content:flex-start;gap:22px}.rkm{right:auto;left:0}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="81fb9567-6158-423e-80b3-b4499edab119" data-domains="clubpadelrocas.cl"></script>
 </head>
@@ -785,6 +786,8 @@ window.AVISO={on:true,id:'quinta-cuarta-2027-01',titulo:'Americanos de Quinta y 
   const ficha=(x,r,i)=>{const w=String(r.n).trim().split(/\s+/),ap=w.length>1?w.slice(1).join(' '):w[0],no=w.length>1?w[0]:'',p=posDe(x,i),ft=FJ[slug(r.n)];
     return '<button class="jf p'+p+'" data-j="'+i+'" data-umami-event="Ficha jugador" aria-label="'+p+'. '+e(r.n)+', '+r.pts+' puntos. Ver sus puntos">'+(ft?'<img src="'+ft+'" width="640" height="760" alt=""'+(i>2?' loading="lazy"':'')+'>':SIL)+'<span class="jn">'+p+'</span><span class="jp"><span style="min-width:0"><span class="j1">'+e(no)+'</span><span class="j2">'+e(ap)+'</span></span><span class="js">'+r.pts+'<small>PTS</small></span><span class="jv">Ver puntos</span></span></button>';};
   const amc=document.getElementById('amc'),rks=document.getElementById('rks'),rkb=rks.querySelector('.rkb'),rkm=rks.querySelector('.rkm');
+  // si una foto no carga: silueta (los archivos viejos de img/jug/c NO se borran al cambiar una foto: hay páginas guardadas que los piden)
+  amc.addEventListener('error',ev=>{const g=ev.target;if(g.tagName==='IMG'&&g.closest('.jf'))g.outerHTML=SIL;},true);
   const menu=o=>{rkm.hidden=!o;rkb.setAttribute('aria-expanded',o);};
   function verRk(id){const x=RKS.find(y=>y.id===id);if(!x)return;const nx=x.next;menu(false);rkb.firstElementChild.textContent=TAB[id];
     rkm.innerHTML=RKS.map(y=>'<button data-rk="'+y.id+'" aria-current="'+(y.id===id)+'" data-umami-event="Ranking '+e(TAB[y.id])+'">'+e(TAB[y.id])+'</button>').join('');
